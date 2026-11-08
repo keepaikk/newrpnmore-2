@@ -1,7 +1,14 @@
 import { Router } from 'express';
 import { prisma } from '../lib/prisma.js';
+import { requireAuth } from '../middleware/auth.js';
 
 const router = Router();
+
+/* Lead forms stay public; dashboard reads require an admin session. */
+router.use((req, res, next) => {
+  if (req.method === 'GET') return requireAuth(req, res, next);
+  return next();
+});
 
 /* ─── Input sanitization helpers ─── */
 function sanitizeString(val, maxLen = 500) {

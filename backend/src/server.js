@@ -1,6 +1,5 @@
 import express from 'express';
 import session from 'express-session';
-import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import compression from 'compression';
@@ -50,13 +49,29 @@ app.use(helmet({
 const allowedOrigins = IS_PROD
   ? [process.env.APP_URL].filter(Boolean)
   : ['http://localhost:5173', 'http://localhost:3000'];
-app.use(cors({
-  origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
-    callback(new Error('Not allowed by CORS'));
-  },
-  credentials: true,
-}));
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin) {
+    let sameOrigin = false;
+    try {
+      sameOrigin = new URL(origin).host === req.headers.host;
+    } catch (_err) {
+      sameOrigin = false;
+    }
+    if (sameOrigin || allowedOrigins.includes(origin)) {
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Access-Control-Allow-Credentials', 'true');
+      if (req.method === 'OPTIONS') {
+        res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+        return res.sendStatus(204);
+      }
+      return next();
+    }
+  }
+  next();
+});
 
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
@@ -189,7 +204,7 @@ app.use('/admin', (req, res, next) => {
   // Strip leading slash for easier matching
   const rel = req.path.replace(/^\//, '');
   // login.html, dashboard.css, dashboard.js, favicons, etc. are public
-  const isPublic = rel === 'login.html' || rel === 'login.js' || rel.startsWith('dashboard') || rel === '';
+  const isPublic = rel === 'login.html' || rel === 'login.js' || rel.startsWith('dashboard');
   if (isPublic) return next();
   return requireAuthPage(req, res, next);
 }, express.static(adminPath));

@@ -159,22 +159,22 @@ document.addEventListener('DOMContentLoaded', () => {
   // Intercept Property Inquiry Form
   const propInquiryForm = document.getElementById('property-inquiry-form');
   if (propInquiryForm) {
-    propInquiryForm.addEventListener('submit', async (e) => {
+    propInquiryForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('prop-client-name')?.value || '';
       const propertyInterest = document.getElementById('prop-interest')?.value || '';
       const budget = document.getElementById('prop-budget')?.value || '';
       const timeline = document.getElementById('prop-timeline')?.value || '';
 
-      await postLead('property', { name, propertyInterest, budget, timeline });
-
-      const whatsappText = `*RPNMore Real Estate Inquiry*\n\n` +
+      const whatsappText = `*RPNMore Property Inquiry*\n\n` +
                            `• *Name:* ${name}\n` +
                            `• *Property/Location Interest:* ${propertyInterest}\n` +
                            `• *Investment Budget:* ${budget}\n` +
                            `• *Timeline:* ${timeline}`;
 
+      // Open within the click gesture; capture the lead in the background.
       window.triggerWhatsAppChat(whatsappText);
+      postLead('property', { name, propertyInterest, budget, timeline }).catch(() => {});
     });
   }
 
