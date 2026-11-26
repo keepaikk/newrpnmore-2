@@ -43,7 +43,6 @@ async def test_public_pages(page):
         ("/our-works.html", "Our Works"),
         ("/wealth-assets.html", "Wealth Assets"),
         ("/digital-services.html", "Digital Services"),
-        ("/signup-ghana.html", "SignUp Ghana"),
         ("/real-estate.html", "Real Estate"),
     ]
     for path, name in pages:

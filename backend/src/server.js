@@ -224,6 +224,10 @@ if (fs.existsSync(distPath)) {
     immutable: true,
   }));
 
+  app.get(['/signup-ghana', '/signup-ghana.html'], (_req, res) => {
+    res.sendStatus(410);
+  });
+
   /* Serve other static files (favicons, images) with shorter cache */
   app.use(express.static(distPath, {
     maxAge: '1d',
@@ -249,7 +253,6 @@ if (fs.existsSync(distPath)) {
     'contact',
     'books',
     'our-works',
-    'signup-ghana',
     'wealth-assets',
   ];
   for (const page of pageRoutes) {

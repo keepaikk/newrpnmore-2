@@ -1,6 +1,10 @@
 #!/bin/sh
 set -e
 
+if [ -n "${DOPPLER_TOKEN:-}" ]; then
+  exec doppler run --project rpnmore --config production -- env -u DOPPLER_TOKEN "$0" "$@"
+fi
+
 cd backend
 
 echo "=== Generating Prisma Client ==="
