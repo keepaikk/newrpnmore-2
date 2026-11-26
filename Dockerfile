@@ -15,14 +15,8 @@ FROM node:20-slim
 
 WORKDIR /app
 
-# Install OpenSSL for Prisma and Doppler from its signed Debian repository.
-RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates curl gnupg && \
-    curl -fsSL --retry 3 --tlsv1.2 --proto '=https' \
-      https://packages.doppler.com/public/cli/gpg.DE2A7741A397C129.key -o /tmp/doppler.asc && \
-    gpg --batch --dearmor -o /usr/share/keyrings/doppler-archive-keyring.gpg /tmp/doppler.asc && \
-    echo 'deb [signed-by=/usr/share/keyrings/doppler-archive-keyring.gpg] https://packages.doppler.com/public/cli/deb/debian any-version main' > /etc/apt/sources.list.d/doppler-cli.list && \
-    apt-get update && apt-get install -y --no-install-recommends doppler && \
-    rm -rf /tmp/doppler.asc /var/lib/apt/lists/*
+# Install OpenSSL — required by Prisma's native query engine
+RUN apt-get update -y && apt-get install -y openssl && rm -rf /var/lib/apt/lists/*
 
 # Copy backend package files and install dependencies cleanly
 COPY backend/package*.json ./backend/
