@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Elements to animate on scroll
   const revealSelectors = [
-    '.glass-card',
+    '.glass-card:not(#consultant-profile *)',
     '.listing-card',
     '.blog-card',
     '.testimonial-card',
