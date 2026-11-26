@@ -1,6 +1,11 @@
 #!/bin/sh
 set -e
 
+if [ "${DOPPLER_ENABLED:-}" = "true" ]; then
+  : "${DOPPLER_TOKEN:?DOPPLER_TOKEN must be set when Doppler is enabled}"
+  exec doppler run --project rpnmore --config production -- env -u DOPPLER_ENABLED -u DOPPLER_TOKEN "$0" "$@"
+fi
+
 cd backend
 
 echo "=== Generating Prisma Client ==="

@@ -16,6 +16,8 @@ services:
       - "3000:3000"
     environment:
       - NODE_ENV=production
+      - DOPPLER_ENABLED
+      - DOPPLER_TOKEN
       - DATABASE_URL=postgresql://rpnmore:rpnmore_secret@db:5432/rpnmore_db?schema=public
     depends_on:
       - db
