@@ -343,7 +343,7 @@ function renderBlogPost(post, compact = false) {
     return `
       <div class="blog-card">
         <div class="blog-image-wrap">
-          <img src="${escapeHtml(post.imageUrl || '/hero_wealth_bridge.png')}" alt="${safeTitle}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;display:block;">
+          <img src="${escapeHtml(post.imageUrl || '/hero_wealth_bridge.webp')}" alt="${safeTitle}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;display:block;">
         </div>
         <div class="blog-card-content">
           <div class="blog-meta">
@@ -359,7 +359,7 @@ function renderBlogPost(post, compact = false) {
     `;
   }
 
-  const fallbackImage = '/hero_wealth_bridge.png';
+  const fallbackImage = '/hero_wealth_bridge.webp';
   const imageSrc = post.imageUrl || fallbackImage;
   const imageHtml = `<div style="width:100%;height:280px;overflow:hidden;border-radius:12px;margin-bottom:1rem;"><img src="${escapeHtml(imageSrc)}" alt="${safeTitle}" style="width:100%;height:100%;object-fit:cover;display:block;"></div>`;
 
