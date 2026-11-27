@@ -339,6 +339,7 @@ function renderPropertyCard(prop) {
 
 function renderBlogPost(post, compact = false) {
   const safeTitle = escapeHtml(post.title);
+  const postAnchor = `post-${encodeURIComponent(post.slug)}`;
   if (compact) {
     return `
       <div class="blog-card">
@@ -351,9 +352,9 @@ function renderBlogPost(post, compact = false) {
             <span>•</span>
             <span>${escapeHtml(post.category || 'General')}</span>
           </div>
-          <h3 class="blog-card-title"><a href="/blog.html">${safeTitle}</a></h3>
+          <h3 class="blog-card-title"><a href="/blog.html#${postAnchor}">${safeTitle}</a></h3>
           <p class="blog-card-excerpt">${escapeHtml(post.excerpt || '')}</p>
-          <a href="/blog.html" class="read-more">Read Guide →</a>
+          <a href="/blog.html#${postAnchor}" class="read-more">Read Guide →</a>
         </div>
       </div>
     `;
@@ -364,7 +365,7 @@ function renderBlogPost(post, compact = false) {
   const imageHtml = `<div style="width:100%;height:280px;overflow:hidden;border-radius:12px;margin-bottom:1rem;"><img src="${escapeHtml(imageSrc)}" alt="${safeTitle}" style="width:100%;height:100%;object-fit:cover;display:block;"></div>`;
 
   return `
-    <article class="glass-card" style="margin-bottom: 3rem; display: flex; flex-direction: column; gap: 1.5rem; padding: 3rem;">
+    <article id="post-${escapeHtml(post.slug)}" class="glass-card is-visible" style="scroll-margin-top: 6rem; margin-bottom: 3rem; display: flex; flex-direction: column; gap: 1.5rem; padding: 3rem;">
       ${imageHtml}
       <div class="blog-meta">
         <span>${escapeHtml(post.date || '-')}</span>
@@ -375,7 +376,7 @@ function renderBlogPost(post, compact = false) {
       </div>
       <h2 style="font-size: 2.2rem; color: white;">${safeTitle}</h2>
       <p style="font-size: 1.1rem; color: var(--text-muted);">${escapeHtml(post.excerpt || '')}</p>
-      ${post.content ? `<div style="color: var(--text-muted);">${escapeHtml(post.content)}</div>` : ''}
+      ${post.content ? `<div style="color: var(--text-muted); white-space: pre-wrap; overflow-wrap: anywhere;">${escapeHtml(post.content)}</div>` : ''}
       <div style="margin-top: 1rem; display:flex; gap:1rem; flex-wrap:wrap;">
         <a href="https://www.facebook.com/Dobuygoods" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
           Follow on Facebook
@@ -528,7 +529,11 @@ async function initBlogPage() {
   if (!published.length) return;
 
   container.innerHTML = published.map(p => renderBlogPost(p, false)).join('');
-  observeNewElements(container.querySelectorAll('.glass-card'));
+  const slug = window.location.hash.slice(1);
+  if (slug.startsWith('post-')) {
+    const post = published.find(item => `post-${encodeURIComponent(item.slug)}` === slug);
+    if (post) document.getElementById(`post-${post.slug}`)?.scrollIntoView();
+  }
 
   // Wire category filter buttons
   const catButtons = document.querySelectorAll('.blog-cat-btn');
@@ -539,7 +544,6 @@ async function initBlogPage() {
       const filter = btn.dataset.category || '';
       const filtered = filter ? published.filter(p => p.category && p.category.toLowerCase().includes(filter.toLowerCase())) : published;
       container.innerHTML = filtered.map(p => renderBlogPost(p, false)).join('');
-      observeNewElements(container.querySelectorAll('.glass-card'));
     });
   });
 }

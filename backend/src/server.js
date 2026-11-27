@@ -10,6 +10,7 @@ import multer from 'multer';
 import fs from 'fs';
 
 import leadsRouter from './routes/leads.js';
+import { blogPublisherRouter } from './routes/blog-publisher.js';
 import cmsRouter from './routes/cms.js';
 import { requireAuth, requireAuthPage, loginHandler, logoutHandler } from './middleware/auth.js';
 import { prisma } from './lib/prisma.js';
@@ -189,6 +190,8 @@ app.get('/api/health', async (_req, res) => {
     res.status(503).json({ status: 'error', message: 'Database unavailable' });
   }
 });
+
+app.use('/api/publisher', blogPublisherRouter);
 
 // CMS API — GET is public (frontend reads), POST/PUT/DELETE require admin auth
 app.use('/api/cms', (req, res, next) => {

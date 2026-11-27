@@ -36,13 +36,18 @@ const HERO_FIELDS = ['page','imageUrl','altText','active'];
 const BOOK_FIELDS = ['title','author','description','coverImageUrl','pdfUrl','gumroadUrl','publishedYear','category','price','featured'];
 
 // Blog Posts
-router.get('/blog-posts', asyncHandler(async (_req, res) => {
-  const posts = await prisma.blogPost.findMany({ orderBy: { createdAt: 'desc' } });
+router.get('/blog-posts', asyncHandler(async (req, res) => {
+  res.set('Cache-Control', 'private, no-store');
+  const where = req.session?.authenticated ? {} : { published: true };
+  const posts = await prisma.blogPost.findMany({ where, orderBy: { createdAt: 'desc' } });
   res.json(posts);
 }));
 
 router.get('/blog-posts/:id', asyncHandler(async (req, res) => {
-  const post = await prisma.blogPost.findUnique({ where: { id: req.params.id } });
+  res.set('Cache-Control', 'private, no-store');
+  const where = { id: req.params.id };
+  if (!req.session?.authenticated) where.published = true;
+  const post = await prisma.blogPost.findFirst({ where });
   if (!post) return res.status(404).json({ error: 'Not found' });
   res.json(post);
 }));
