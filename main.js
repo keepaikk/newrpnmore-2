@@ -95,7 +95,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   }
-  loadHeroImages();
+  loadHeroImages().then(initHomeHeroSlides);
+  initSavingsCalculator();
 
   // Bind generic WhatsApp CTA buttons
   const whatsappButtons = document.querySelectorAll('[data-whatsapp-trigger]');
@@ -242,6 +243,109 @@ document.addEventListener('DOMContentLoaded', () => {
   // CMS Dynamic Content Injection
   initDynamicContent();
 });
+
+function initHomeHeroSlides() {
+  const background = document.getElementById('hero-bg');
+  const slide = document.getElementById('home-hero-slide');
+  const toggle = document.getElementById('home-hero-toggle');
+  if (!background || !slide || !toggle) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const menuBackgrounds = {
+    cars: '/luxury_car_export.webp',
+    'real-estate': '/luxury_real_estate.webp',
+    'digital-services': '/hero_wealth_bridge.webp',
+    blog: '/luxury_real_estate.webp',
+    'our-works': '/hero_wealth_bridge.webp',
+    books: null,
+  };
+  const firstBackground = background.style.backgroundImage;
+  let backgrounds;
+  let next = 0;
+  let timer;
+  let paused = false;
+  let busy = false;
+
+  function schedule() {
+    clearTimeout(timer);
+    if (!paused && !busy && !reducedMotion.matches && !document.hidden) {
+      timer = setTimeout(advance, 6500);
+    }
+  }
+
+  async function advance() {
+    busy = true;
+    try {
+      if (!backgrounds) {
+        const custom = await fetchCMS('hero-images');
+        const sources = Object.entries(menuBackgrounds).map(([page, fallback]) =>
+          custom?.find?.(image => image.page === page)?.imageUrl || fallback
+        );
+        backgrounds = [...new Set([firstBackground, ...sources.filter(Boolean).map(url => `url(${JSON.stringify(url)})`)])];
+        next = 1;
+      }
+      if (backgrounds.length < 2) return;
+
+      const target = backgrounds[next];
+      next = (next + 1) % backgrounds.length;
+      const image = new Image();
+      image.src = target.slice(5, -2);
+      await image.decode();
+      if (paused || reducedMotion.matches || document.hidden) return;
+
+      slide.style.backgroundImage = target;
+      const animation = slide.animate([
+        { opacity: 0, transform: 'translateX(4%)' },
+        { opacity: 1, transform: 'translateX(0)' },
+      ], { duration: 700, easing: 'ease-out', fill: 'forwards' });
+      await animation.finished;
+      background.style.backgroundImage = target;
+      animation.cancel();
+      slide.style.backgroundImage = '';
+    } catch {
+      // Keep displaying the current image if the next one cannot load.
+    } finally {
+      busy = false;
+      schedule();
+    }
+  }
+
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    toggle.textContent = paused ? 'Play slideshow' : 'Pause slideshow';
+    schedule();
+  });
+  function syncMotionPreference() {
+    toggle.hidden = reducedMotion.matches;
+    schedule();
+  }
+  reducedMotion.addEventListener('change', syncMotionPreference);
+  document.addEventListener('visibilitychange', schedule);
+  syncMotionPreference();
+}
+
+function initSavingsCalculator() {
+  const form = document.getElementById('ai-savings-form');
+  if (!form) return;
+
+  const amount = new Intl.NumberFormat('en-US', {
+    style: 'currency', currency: 'USD', maximumFractionDigits: 0,
+  });
+  const hours = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+  const result = document.getElementById('ai-savings-result');
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const fields = form.elements;
+    const weeklyHours = fields.tasks.valueAsNumber * fields.minutes.valueAsNumber / 60;
+    const monthlyHours = weeklyHours * fields.automated.valueAsNumber / 100 * 52 / 12;
+    const gross = monthlyHours * fields.hourlyCost.valueAsNumber;
+    const net = gross - (fields.monthlyCost.valueAsNumber || 0);
+    result.querySelector('[data-savings-hours]').textContent = `${hours.format(monthlyHours)} hours`;
+    result.querySelector('[data-savings-gross]').textContent = amount.format(gross);
+    result.querySelector('[data-savings-net]').textContent = amount.format(net);
+    result.hidden = false;
+  });
+}
 
 // --- CMS Dynamic Content Helpers ---
 

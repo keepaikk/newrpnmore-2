@@ -68,9 +68,8 @@
   </div>
 
   <!-- Hero Section -->
-  <section class="hero">
-    <!-- Using the background image generated according to specification rule -->
-    <div id="hero-bg" class="hero-bg" data-page="index" style="background-image: url('/hero_wealth_bridge.webp');"></div>
+  <section class="hero page-header home-hero">
+    <div id="hero-bg" class="hero-bg" data-page="index" style="background-image: url('/hero_wealth_bridge.webp');" aria-hidden="true"><div id="home-hero-slide" class="home-hero-slide"></div></div>
     <div class="container">
       <div class="hero-content">
         <span class="section-tag">Global Commerce</span>
@@ -88,6 +87,7 @@
           </a>
           <a href="/cars.html" class="btn btn-secondary">Explore Cars</a>
           <a href="/real-estate.html" class="btn btn-secondary">View Properties</a>
+          <a href="#ai-savings-calculator" class="btn btn-secondary">Estimate AI Savings</a>
         </div>
 
         <div class="hero-trust">
@@ -96,6 +96,35 @@
           </svg>
           <span>Secure payments accepted, including cryptocurrency</span>
         </div>
+      </div>
+    </div>
+    <button id="home-hero-toggle" class="btn btn-secondary btn-sm home-hero-toggle" type="button" hidden>Pause slideshow</button>
+  </section>
+
+  <section id="ai-savings-calculator" class="payments-section" aria-labelledby="ai-savings-title">
+    <div class="container savings-calculator">
+      <div class="text-center">
+        <h2 class="section-title" id="ai-savings-title">AI Cost Savings Calculator</h2>
+        <p class="section-desc">Estimate how much time and labor cost you could recover by automating one recurring task.</p>
+      </div>
+      <form id="ai-savings-form" class="contact-form savings-form">
+        <div class="savings-inputs">
+          <label>Tasks per week<input class="form-control" name="tasks" type="number" min="1" max="100000" step="1" value="50" required></label>
+          <label>Minutes per task<input class="form-control" name="minutes" type="number" min="1" max="1440" step="1" value="15" required></label>
+          <label>Hourly labor cost (USD)<input class="form-control" name="hourlyCost" type="number" min="0" max="100000" step="0.01" value="25" required></label>
+          <label>Share you could automate (%)<input class="form-control" name="automated" type="number" min="0" max="100" step="1" value="50" required></label>
+          <label>Monthly automation cost (USD, optional)<input class="form-control" name="monthlyCost" type="number" min="0" max="10000000" step="0.01" placeholder="0"></label>
+        </div>
+        <button class="btn btn-whatsapp" type="submit">Calculate savings</button>
+      </form>
+      <div id="ai-savings-result" class="savings-results" aria-live="polite" hidden>
+        <h3>Estimated monthly impact</h3>
+        <dl class="savings-totals">
+          <div><dt>Time recovered</dt><dd data-savings-hours></dd></div>
+          <div><dt>Labor value recovered</dt><dd data-savings-gross></dd></div>
+          <div><dt>Net after monthly cost</dt><dd data-savings-net></dd></div>
+        </dl>
+        <p>Based on 52 weeks per year. This estimates labor value and excludes one-time setup costs.</p>
       </div>
     </div>
   </section>

@@ -1799,3 +1799,85 @@ article img {
     grid-template-columns: 1fr;
   }
 }
+
+.home-hero .hero-bg::before,
+.home-hero .hero-bg::after {
+  z-index: 1;
+}
+
+.home-hero-slide {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  opacity: 0;
+}
+
+.home-hero .hero-trust {
+  margin-top: 1rem;
+}
+
+.home-hero .home-hero-toggle {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 3;
+  background: var(--bg-darker);
+}
+
+.home-hero-toggle[hidden] {
+  display: none;
+}
+
+#ai-savings-calculator {
+  scroll-margin-top: 5rem;
+}
+
+.savings-calculator {
+  max-width: 780px;
+}
+
+.savings-form,
+.savings-results {
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--border-color, #344052);
+  border-radius: 16px;
+  background: var(--bg-darker);
+}
+
+.savings-inputs,
+.savings-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.savings-inputs label {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.savings-results {
+  margin-top: 1rem;
+}
+
+.savings-totals {
+  margin-top: 1rem;
+}
+
+.savings-totals dd {
+  margin: 0;
+  color: var(--accent);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero .hero-bg,
+  .home-hero .hero-content :is(.section-tag, h1, .hero-sub, .hero-ctas, .hero-trust) {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
