@@ -17,7 +17,7 @@
   <script type="module" src="/main.js"></script>
   <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="home-page">
 
   <!-- Floating WhatsApp Widget -->
   <a href="#" class="floating-whatsapp" onclick="triggerWhatsAppChat('Hello RPNMore, I am interested in building wealth across borders. Please let me know how we can start.'); return false;" aria-label="Chat on WhatsApp">
@@ -67,6 +67,7 @@
     </a>
   </div>
 
+  <main id="main-content">
   <!-- Hero Section -->
   <section class="hero page-header home-hero">
     <div id="hero-bg" class="hero-bg" data-page="index" style="background-image: url('/hero_wealth_bridge.webp');" aria-hidden="true"><div id="home-hero-slide" class="home-hero-slide"></div></div>
@@ -105,26 +106,31 @@
     <div class="container savings-calculator">
       <div class="text-center">
         <h2 class="section-title" id="ai-savings-title">AI Cost Savings Calculator</h2>
-        <p class="section-desc">Estimate how much time and labor cost you could recover by automating one recurring task.</p>
+        <p class="section-desc">What could your team do with a few extra hours each week? Pick an example or enter your own numbers.</p>
       </div>
       <form id="ai-savings-form" class="contact-form savings-form">
-        <div class="savings-inputs">
-          <label>Tasks per week<input class="form-control" name="tasks" type="number" min="1" max="100000" step="1" value="50" required></label>
-          <label>Minutes per task<input class="form-control" name="minutes" type="number" min="1" max="1440" step="1" value="15" required></label>
-          <label>Hourly labor cost (USD)<input class="form-control" name="hourlyCost" type="number" min="0" max="100000" step="0.01" value="25" required></label>
-          <label>Share you could automate (%)<input class="form-control" name="automated" type="number" min="0" max="100" step="1" value="50" required></label>
-          <label>Monthly automation cost (USD, optional)<input class="form-control" name="monthlyCost" type="number" min="0" max="10000000" step="0.01" placeholder="0"></label>
+        <div class="savings-examples" role="group" aria-label="Try a business example">
+          <button class="btn btn-secondary btn-sm" type="button" data-savings-example="email">Customer emails</button>
+          <button class="btn btn-secondary btn-sm" type="button" data-savings-example="leads">Sales follow-ups</button>
+          <button class="btn btn-secondary btn-sm" type="button" data-savings-example="reports">Weekly reports</button>
         </div>
-        <button class="btn btn-whatsapp" type="submit">Calculate savings</button>
+        <div class="savings-inputs">
+          <label>How many times a week?<input class="form-control" name="tasks" type="number" min="1" max="100000" step="1" value="50" required></label>
+          <label>Minutes each time<input class="form-control" name="minutes" type="number" min="1" max="1440" step="1" value="15" required></label>
+          <label>What does an hour cost? (USD)<input class="form-control" name="hourlyCost" type="number" min="0" max="100000" step="0.01" value="25" required></label>
+          <label>How much could AI handle? (%)<input class="form-control" name="automated" type="number" min="0" max="100" step="1" value="50" required></label>
+          <label>Monthly AI cost (USD, optional)<input class="form-control" name="monthlyCost" type="number" min="0" max="10000000" step="0.01" placeholder="0"></label>
+        </div>
+        <button class="btn btn-whatsapp" type="submit">Show my savings</button>
       </form>
       <div id="ai-savings-result" class="savings-results" aria-live="polite" hidden>
-        <h3>Estimated monthly impact</h3>
+        <h3>What you could save each month</h3>
         <dl class="savings-totals">
-          <div><dt>Time recovered</dt><dd data-savings-hours></dd></div>
-          <div><dt>Labor value recovered</dt><dd data-savings-gross></dd></div>
-          <div><dt>Net after monthly cost</dt><dd data-savings-net></dd></div>
+          <div><dt>Hours back</dt><dd data-savings-hours></dd></div>
+          <div><dt>Value of time saved</dt><dd data-savings-gross></dd></div>
+          <div><dt>After monthly AI costs</dt><dd data-savings-net></dd></div>
         </dl>
-        <p>Based on 52 weeks per year. This estimates labor value and excludes one-time setup costs.</p>
+        <p>This estimates what your team’s time is worth. One-time setup costs are excluded.</p>
       </div>
     </div>
   </section>
@@ -309,7 +315,7 @@
               </svg>
             </div>
             <div class="payment-badge-info">
-              <h4>Bank Transfers</h4>
+              <h3>Bank Transfers</h3>
               <p>Corporate bank-to-bank settlement in USD, EUR, and AED.</p>
             </div>
           </div>
@@ -321,7 +327,7 @@
               </svg>
             </div>
             <div class="payment-badge-info">
-              <h4>Mobile Money</h4>
+              <h3>Mobile Money</h3>
               <p>Direct mobile wallets integration across key African markets.</p>
             </div>
           </div>
@@ -333,7 +339,7 @@
               </svg>
             </div>
             <div class="payment-badge-info">
-              <h4>International Cards</h4>
+              <h3>International Cards</h3>
               <p>Secure global card processing for preorders and deposits.</p>
             </div>
           </div>
@@ -345,7 +351,7 @@
               </svg>
             </div>
             <div class="payment-badge-info">
-              <h4>Decentralized Networks</h4>
+              <h3>Decentralized Networks</h3>
               <p>USDT/USDC and major crypto settlement for instant clearance.</p>
             </div>
           </div>
@@ -595,7 +601,7 @@
                 </svg>
               </div>
               <div class="ai-feature-text">
-                <h4>Workflow Automation</h4>
+                <h3>Workflow Automation</h3>
                 <p>Build custom automated connections between shipping carriers, CRM platforms, and client notification channels to reduce labor overhead.</p>
               </div>
             </div>
@@ -607,7 +613,7 @@
                 </svg>
               </div>
               <div class="ai-feature-text">
-                <h4>AI-Driven Customer Agents</h4>
+                <h3>AI-Driven Customer Agents</h3>
                 <p>Deploy AI chatbots capable of pre-qualifying leads, sharing listings, answering import regulations, and sending warm chats to WhatsApp.</p>
               </div>
             </div>
@@ -619,7 +625,7 @@
                 </svg>
               </div>
               <div class="ai-feature-text">
-                <h4>Digital Financial Rails</h4>
+                <h3>Digital Financial Rails</h3>
                 <p>Integrate automated payment confirmation nodes for bank wires, mobile money payments, and cryptocurrency settlements.</p>
               </div>
             </div>
@@ -780,6 +786,8 @@
     </div>
   </section>
 
+  </main>
+
   <!-- Footer -->
   <footer>
     <div class="container">
@@ -795,7 +803,7 @@
         </div>
 
         <div class="footer-col">
-          <h4>Our Services</h4>
+          <h2>Our Services</h2>
           <ul class="footer-links">
             <li><a href="/cars.html">DBG — Dobuygoods</a></li>
             <li><a href="/wealth-assets.html">Wealth Assets</a></li>
@@ -806,7 +814,7 @@
         </div>
 
         <div class="footer-col">
-          <h4>Company & Trust</h4>
+          <h2>Company & Trust</h2>
           <ul class="footer-links">
             <li><a href="/about.html">About RPNMore</a></li>
             <li><a href="/about.html#portfolio">Founder Portfolio</a></li>
@@ -816,7 +824,7 @@
         </div>
 
         <div class="footer-col">
-          <h4>Operations Presence</h4>
+          <h2>Operations Presence</h2>
           <div class="footer-contact-item">
             <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             <span><strong>Marina Plaza, Level 28</strong><br>Dubai Marina, Dubai, UAE</span>

@@ -333,11 +333,25 @@ function initSavingsCalculator() {
   });
   const hours = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
   const result = document.getElementById('ai-savings-result');
+  const examples = {
+    email: { tasks: 100, minutes: 5, hourlyCost: 30, automated: 50 },
+    leads: { tasks: 40, minutes: 12, hourlyCost: 45, automated: 60 },
+    reports: { tasks: 6, minutes: 45, hourlyCost: 50, automated: 70 },
+  };
+  for (const button of form.querySelectorAll('[data-savings-example]')) {
+    button.addEventListener('click', () => {
+      const example = examples[button.dataset.savingsExample];
+      for (const [name, value] of Object.entries(example)) {
+        form.elements[name].value = value;
+      }
+      form.requestSubmit();
+    });
+  }
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const fields = form.elements;
-    const weeklyHours = fields.tasks.valueAsNumber * fields.minutes.valueAsNumber / 60;
-    const monthlyHours = weeklyHours * fields.automated.valueAsNumber / 100 * 52 / 12;
+    const weeklyMinutes = fields.tasks.valueAsNumber * fields.minutes.valueAsNumber;
+    const monthlyHours = weeklyMinutes * fields.automated.valueAsNumber * 52 / (60 * 100 * 12);
     const gross = monthlyHours * fields.hourlyCost.valueAsNumber;
     const net = gross - (fields.monthlyCost.valueAsNumber || 0);
     result.querySelector('[data-savings-hours]').textContent = `${hours.format(monthlyHours)} hours`;

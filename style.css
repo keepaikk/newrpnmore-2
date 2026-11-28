@@ -828,7 +828,7 @@ header.scrolled .nav-container {
   color: var(--accent);
 }
 
-.payment-badge-info h4 {
+.payment-badge-info :is(h3, h4) {
   font-size: 1.1rem;
   margin-bottom: 0.2rem;
 }
@@ -984,7 +984,7 @@ header.scrolled .nav-container {
   flex-shrink: 0;
 }
 
-.ai-feature-text h4 {
+.ai-feature-text :is(h3, h4) {
   font-size: 1.2rem;
   margin-bottom: 0.3rem;
 }
@@ -1326,7 +1326,7 @@ footer {
   }
 }
 
-.footer-col h4 {
+.footer-col :is(h2, h4) {
   font-size: 1.1rem;
   margin-bottom: 1.5rem;
   color: var(--text-primary);
@@ -1800,6 +1800,10 @@ article img {
   }
 }
 
+.home-page :is(.btn-whatsapp, .floating-whatsapp) {
+  color: var(--bg-darker);
+}
+
 .home-hero .hero-bg::before,
 .home-hero .hero-bg::after {
   z-index: 1;
@@ -1843,6 +1847,13 @@ article img {
   border: 1px solid var(--border-color, #344052);
   border-radius: 16px;
   background: var(--bg-darker);
+}
+
+.savings-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
 }
 
 .savings-inputs,
