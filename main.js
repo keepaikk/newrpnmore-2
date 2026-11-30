@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   }
-  if (document.querySelector('.hero-bg[data-page]')) loadHeroImages().then(initHomeHeroSlides);
+  if (document.querySelector('.hero-bg[data-page], .commerce-hero-media[data-page]')) loadHeroImages().then(initHomeHeroSlides);
   initSavingsCalculator();
 
   // Bind generic WhatsApp CTA buttons
@@ -295,9 +295,9 @@ function initHomeHeroSlides() {
 
       slide.style.backgroundImage = target;
       const animation = slide.animate([
-        { opacity: 0, transform: 'translateX(4%)' },
-        { opacity: 1, transform: 'translateX(0)' },
-      ], { duration: 700, easing: 'ease-out', fill: 'forwards' });
+        { opacity: 0 },
+        { opacity: 1 },
+      ], { duration: 1250, easing: 'ease-in-out', fill: 'forwards' });
       await animation.finished;
       background.style.backgroundImage = target;
       animation.cancel();
