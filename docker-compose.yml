@@ -17,6 +17,9 @@ services:
     environment:
       - NODE_ENV=production
       - BLOG_PUBLISHER_TOKEN
+      - RPNMORE_COMMERCE_ENV
+      - RPNMORE_COMMERCE_WEBHOOK_URL
+      - RPNMORE_COMMERCE_WEBHOOK_SECRET
       - DATABASE_URL=postgresql://rpnmore:rpnmore_secret@db:5432/rpnmore_db?schema=public
     depends_on:
       - db

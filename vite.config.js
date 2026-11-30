@@ -1,7 +1,9 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
+import { renderCatalog } from './homepage-content.js';
 
 export default defineConfig({
+  plugins: [{ name: 'service-catalog', transformIndexHtml: renderCatalog }],
   server: {
     host: '0.0.0.0',
     port: 5173,

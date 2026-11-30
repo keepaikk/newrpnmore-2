@@ -15,12 +15,15 @@
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <script type="module" src="/main.js"></script>
+  <script type="module" src="/commerce-home.js"></script>
+  <link rel="stylesheet" href="/commerce-home.css">
   <link rel="stylesheet" href="/style.css">
 </head>
-<body class="home-page">
+<body class="home-page commerce-home">
+  <a class="commerce-skip" href="#main-content">Skip to content</a>
 
   <!-- Floating WhatsApp Widget -->
-  <a href="#" class="floating-whatsapp" onclick="triggerWhatsAppChat('Hello RPNMore, I am interested in building wealth across borders. Please let me know how we can start.'); return false;" aria-label="Chat on WhatsApp">
+  <a href="https://wa.me/971508472503" class="floating-whatsapp" aria-label="Chat on WhatsApp">
     <svg viewBox="0 0 24 24">
       <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.424 2.5 1.134 3.473l-.74 2.707 2.769-.726c.937.51 2.006.804 3.143.804 3.181 0 5.767-2.586 5.768-5.767C18.4 8.758 15.814 6.172 12.031 6.172zm3.861 8.307c-.22.619-1.285 1.15-1.774 1.215-.449.06-1.021.079-1.65-.125-.9-.292-1.921-.77-2.656-1.504-.733-.733-1.21-1.758-1.503-2.656-.208-.63-.189-1.201-.129-1.65.065-.489.596-1.554 1.214-1.774.22-.079.44-.069.579.05.139.119.469.752.509.832.04.08.06.178.01.277-.05.1-.1.218-.188.317-.079.1-.168.218-.069.386.1.168.435.713.93 1.158.643.574 1.188.752 1.356.842.168.09.267.079.366-.03.1-.109.436-.505.545-.673.109-.168.218-.139.366-.089.15.05.94.445 1.109.525.168.08.277.119.317.188.04.07.04.406-.178 1.026z"/>
       <path d="M12.004 2c-5.51 0-9.99 4.49-9.99 10 0 1.95.56 3.77 1.54 5.31L2.01 22l4.87-1.28c1.47.8 3.15 1.28 4.96 1.28 5.51 0 10-4.49 10-10S17.514 2 12.004 2zm0 16.5c-1.63 0-3.15-.46-4.45-1.26l-.32-.19-2.9.76.78-2.83-.21-.34c-.87-1.39-1.37-3.03-1.37-4.78 0-4.7 3.82-8.5 8.5-8.5 4.7 0 8.5 3.8 8.5 8.5 0 4.7-3.8 8.5-8.5 8.5z"/>
@@ -32,19 +35,19 @@
   <header>
     <div class="container nav-container">
       <a href="/" class="logo">
-        <img src="/rpnmore-logo.png" alt="RPNMore">
+        <img src="/rpnmore-logo.png" alt=""><span>RPNMore</span>
       </a>
       <nav class="nav-links">
-        <a href="/" class="nav-link active" aria-current="page">Home</a>
+        <a href="#services" class="nav-link">Quick Services</a>
         <a href="/cars.html" class="nav-link">DBG</a>
-        <a href="/real-estate.html" class="nav-link">Property Consultant</a>
+        <a href="#ghana-property-desk" class="nav-link">Ghana Property Desk</a>
         <a href="/digital-services.html" class="nav-link">AI &amp; Digital</a>
         <a href="/blog.html" class="nav-link">Blog</a>
-        <a href="/our-works.html" class="nav-link">Services</a>
+        <a href="/our-works.html" class="nav-link">Our Work</a>
         <a href="/books.html" class="nav-link">Books</a>
       </nav>
       <div class="nav-ctas">
-        <a href="#" class="btn btn-whatsapp btn-sm" onclick="triggerWhatsAppChat('Hello RPNMore, I would like to schedule a business consultation.'); return false;">
+        <a href="https://wa.me/971508472503" class="btn btn-whatsapp btn-sm">
           Start on WhatsApp
         </a>
       </div>
@@ -55,57 +58,58 @@
   <!-- Mobile Navigation Overlay -->
   <div class="mobile-nav">
     <button class="close-menu-btn" aria-label="Close navigation menu">×</button>
-    <a href="/" class="nav-link active" aria-current="page">Home</a>
+    <a href="#services" class="nav-link">Quick Services</a>
     <a href="/cars.html" class="nav-link">DBG</a>
-    <a href="/real-estate.html" class="nav-link">Property Consultant</a>
+    <a href="#ghana-property-desk" class="nav-link">Ghana Property Desk</a>
     <a href="/digital-services.html" class="nav-link">AI &amp; Digital</a>
     <a href="/blog.html" class="nav-link">Blog</a>
-    <a href="/our-works.html" class="nav-link">Services</a>
+    <a href="/our-works.html" class="nav-link">Our Work</a>
     <a href="/books.html" class="nav-link">Books</a>
-    <a href="#" class="btn btn-whatsapp" onclick="triggerWhatsAppChat('Hello RPNMore, I am visiting your site and want to discuss cross-border opportunities.'); return false;">
+    <a href="https://wa.me/971508472503" class="btn btn-whatsapp">
       Start on WhatsApp
     </a>
   </div>
 
-  <main id="main-content">
-  <!-- Hero Section -->
-  <section class="hero page-header home-hero">
-    <div id="hero-bg" class="hero-bg" data-page="index" style="background-image: url('/hero_wealth_bridge.webp');" aria-hidden="true"><div id="home-hero-slide" class="home-hero-slide"></div></div>
-    <div class="container">
-      <div class="hero-content">
-        <span class="section-tag">Global Commerce</span>
-        <h1>Build Wealth Across <span>Borders</span></h1>
-        <p class="hero-sub">
-          Export premium cars, invest in verified real estate, and accelerate your business growth. Powered by advanced AI systems and modern secure digital payments.
-        </p>
-
-        <div class="hero-ctas">
-          <a href="#" class="btn btn-whatsapp" onclick="triggerWhatsAppChat('Hello RPNMore, I want to start a business consultation regarding cross-border trade.'); return false;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 4px;">
-              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.424 2.5 1.134 3.473l-.74 2.707 2.769-.726c.937.51 2.006.804 3.143.804 3.181 0 5.767-2.586 5.768-5.767C18.4 8.758 15.814 6.172 12.031 6.172zm3.861 8.307c-.22.619-1.285 1.15-1.774 1.215-.449.06-1.021.079-1.65-.125-.9-.292-1.921-.77-2.656-1.504-.733-.733-1.21-1.758-1.503-2.656-.208-.63-.189-1.201-.129-1.65.065-.489.596-1.554 1.214-1.774.22-.079.44-.069.579.05.139.119.469.752.509.832.04.08.06.178.01.277-.05.1-.1.218-.188.317-.079.1-.168.218-.069.386.1.168.435.713.93 1.158.643.574 1.188.752 1.356.842.168.09.267.079.366-.03.1-.109.436-.505.545-.673.109-.168.218-.139.366-.089.15.05.94.445 1.109.525.168.08.277.119.317.188.04.07.04.406-.178 1.026z"/>
-            </svg>
-            Start on WhatsApp
-          </a>
-          <a href="/cars.html" class="btn btn-secondary">Explore Cars</a>
-          <a href="/real-estate.html" class="btn btn-secondary">View Properties</a>
-          <a href="#ai-savings-calculator" class="btn btn-secondary">Estimate AI Savings</a>
+  <main id="main-content" class="commerce">
+    <section class="commerce-hero">
+      <div class="container commerce-hero-inner">
+        <div>
+          <p class="commerce-kicker">Digital services · Cross-border commerce</p>
+          <h1>Build. Automate. <em>Invest.</em></h1>
+          <p>Launch a website, automate your business, or plan a property investment in Ghana and beyond.</p>
+          <div class="commerce-actions">
+            <a class="btn btn-primary" href="#services">Explore services</a>
+            <a class="btn btn-secondary" href="#ghana-property-desk">Plan for Ghana</a>
+          </div>
         </div>
-
-        <div class="hero-trust">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-          </svg>
-          <span>Secure payments accepted, including cryptocurrency</span>
-        </div>
+        <aside class="commerce-hero-links" aria-label="Start here">
+          <a href="#services"><span>Digital Quick Services</span><small>From %%QUICK_MIN%%</small><b aria-hidden="true">↗</b></a>
+          <a href="#ai-solutions"><span>AI &amp; enterprise solutions</span><small>Automation and private AI</small><b aria-hidden="true">↗</b></a>
+          <a href="#ghana-property-desk"><span>Ghana Diaspora Property Desk</span><small>Estimate costs in GHS</small><b aria-hidden="true">↗</b></a>
+        </aside>
       </div>
-    </div>
-    <button id="home-hero-toggle" class="btn btn-secondary btn-sm home-hero-toggle" type="button" hidden>Pause slideshow</button>
-  </section>
+    </section>
 
-  <section id="ai-savings-calculator" class="payments-section" aria-labelledby="ai-savings-title">
-    <div class="container savings-calculator">
+    <section id="services" class="commerce-section">
+      <div class="container">
+        <div class="commerce-heading"><h2>Digital Quick Services</h2><p>Starting prices in USD. Review the scope before requesting a quote.</p></div>
+        <div class="quick-grid">%%QUICK_SERVICES%%</div>
+      </div>
+    </section>
+
+    <section id="ai-solutions" class="commerce-section commerce-alt">
+      <div class="container">
+        <div class="commerce-heading"><h2>AI &amp; enterprise solutions</h2><a href="/digital-services.html#ai-pricing" data-service-click="enterprise-ai">View all AI packages ↗</a></div>
+        <div class="commerce-three">
+          <article class="home-card"><h3>Workflow automation</h3><p>Connect recurring tasks, handoffs and alerts.</p><p class="home-price">From <strong>%%AI_PRICE:automationStarter%%</strong></p></article>
+          <article class="home-card"><h3>AI and social operations</h3><p>Scale content approvals or connect business systems and assistants.</p><p class="home-price">From <strong>%%AI_PRICE:socialGrowth%%</strong></p></article>
+          <article class="home-card"><h3>Enterprise &amp; private AI</h3><p>Plan multi-team systems, integrations and private deployments.</p><a href="#service-enquiry" data-enquiry="enterprise-ai">Discuss your project ↗</a></article>
+        </div>
+        <details id="ai-savings-calculator" class="home-card commerce-savings">
+    <summary>AI cost savings calculator</summary>
+    <div class="savings-calculator">
       <div class="text-center">
-        <h2 class="section-title" id="ai-savings-title">AI Cost Savings Calculator</h2>
+
         <p class="section-desc">What could your team do with a few extra hours each week? Pick an example or enter your own numbers.</p>
       </div>
       <form id="ai-savings-form" class="contact-form savings-form">
@@ -133,662 +137,92 @@
         <p>This estimates what your team’s time is worth. One-time setup costs are excluded.</p>
       </div>
     </div>
-  </section>
-
-  <!-- Trust Section -->
-  <section id="trust" class="payments-section">
-    <div class="container">
-      <div class="text-center">
-        <span class="section-tag">Reliable Trade & Capital</span>
-        <h2 class="section-title">Why Clients Trust RPNMore</h2>
-        <p class="section-desc">We bridge the geographic and financial gaps between the Middle East and Africa with structured operations.</p>
+</details>
       </div>
+    </section>
 
-      <div class="trust-grid">
-        <div class="glass-card trust-card">
-          <div class="trust-icon">
-            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
-            </svg>
-          </div>
-          <h3>Verified Local Partners</h3>
-          <p>We work exclusively with vetted dealerships, real estate agencies, and business facilitators in Dubai and target African markets.</p>
-        </div>
-
-        <div class="glass-card trust-card">
-          <div class="trust-icon">
-            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5 6.125a3 3 0 11-6 0 3 3 0 016 0zm-3-6.125h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
-            </svg>
-          </div>
-          <h3>Dedicated Chat Support</h3>
-          <p>No endless email threads. Get real-time deal updates, documents, and video walkthroughs directly on WhatsApp.</p>
-        </div>
-
-        <div class="glass-card trust-card">
-          <div class="trust-icon">
-            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
-          </div>
-          <h3>Secure Transaction Flow</h3>
-          <p>Multi-option secure payment handling designed to remove friction, with transparent escrow and tracking for international capital transfers.</p>
-        </div>
-
-        <div class="glass-card trust-card">
-          <div class="trust-icon">
-            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"/>
-            </svg>
-          </div>
-          <h3>Cross-Border Logistics</h3>
-          <p>We handle the shipping, customs clearance, and paperwork. Your assets arrive safely at your doorstep or local port.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Services Overview Section -->
-  <section id="services">
-    <div class="container">
-      <div class="text-center">
-        <span class="section-tag">Our Ecosystem</span>
-        <h2 class="section-title">Enabling High-Value Commerce</h2>
-        <p class="section-desc">We operate in three key areas designed to build wealth and digitize business systems.</p>
-      </div>
-
-      <div class="services-grid">
-        <!-- Service Card 1 -->
-        <div class="glass-card service-card">
-          <div class="service-icon-bg">
-            <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
-            </svg>
-          </div>
-          <h3>DBG — Dobuygoods</h3>
-          <p>Premium UAE showroom vehicles, grade-1 used electronics, and electric devices sourced and shipped safely to major African ports with full customs coordination.</p>
-          <ul class="service-includes">
-            <li>
-              <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
-              Vehicles & grade-1 used electronics
-            </li>
-            <li>
-              <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
-              Pre-shipping inspections
-            </li>
-            <li>
-              <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
-              Full logistics & customs support
-            </li>
-          </ul>
-          <div class="service-payment">
-            <span class="accent-text">Payment Options:</span> Bank Transfer, Mobile Money, Crypto
-          </div>
-          <a href="/cars.html" class="btn btn-secondary btn-sm" style="margin-top: 1.5rem;">Explore DBG</a>
-        </div>
-
-        <!-- Service Card 2 -->
-        <div class="glass-card service-card">
-          <div class="service-icon-bg">
-            <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
-            </svg>
-          </div>
-          <h3>Verified Real Estate</h3>
-          <p>Acquire investment-grade residential properties, commercial listings, and strategic land in Dubai and high-growth African regions.</p>
-          <ul class="service-includes">
-            <li>
-              <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
-              Dubai and Africa investment villas
-            </li>
-            <li>
-              <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
-              Vetted development projects
-            </li>
-            <li>
-              <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
-              Asset verification & escrow
-            </li>
-          </ul>
-          <div class="service-payment">
-            <span class="accent-text">Payment Options:</span> Bank Draft, Escrow, Crypto (supported)
-          </div>
-          <a href="/real-estate.html" class="btn btn-secondary btn-sm" style="margin-top: 1.5rem;">Explore Property Investments</a>
-        </div>
-
-        <!-- Service Card 3 -->
-        <div class="glass-card service-card">
-          <div class="service-icon-bg">
-            <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
-            </svg>
-          </div>
-          <h3>AI & Digital Solutions</h3>
-          <p>Integrate business automation, custom workflows, and future-ready digital systems into your corporate operations.</p>
-          <ul class="service-includes">
-            <li>
-              <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
-              Operational workflow automation
-            </li>
-            <li>
-              <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
-              Custom business AI agent setups
-            </li>
-            <li>
-              <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
-              Digital commerce infrastructure
-            </li>
-          </ul>
-          <div class="service-payment">
-            <span class="accent-text">Focus Areas:</span> Workflow speed, overhead reduction
-          </div>
-          <a href="/digital-services.html" class="btn btn-secondary btn-sm" style="margin-top: 1.5rem;">Explore Digital Systems</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Payment Systems Section -->
-  <section id="payments" class="payments-section">
-    <div class="container">
-      <div class="payments-grid">
-        <div>
-          <span class="section-tag">Transaction Engineering</span>
-          <h2 class="section-title" style="font-size: 2.6rem;">Modern & Flexible Payment Systems</h2>
-          <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
-            At RPNMore, we solve the biggest challenge of cross-border trade: fast, reliable, and compliant capital settlement.
-          </p>
-          <p style="margin-bottom: 2rem;">
-            We remove financial barriers across borders through integrated compliance and multiple payment routes. Whether you prefer corporate bank routing, local mobile systems, or decentralized networks, our system handles settlement seamlessly.
-          </p>
-          
-          <div class="crypto-disclaimer">
-            <strong>Payment Compliance Note:</strong> Cryptocurrency (USDT, BTC) is accepted purely as a transactional payment method for invoices. RPNMore does not offer token speculation, asset trading, or financial investment advice. All trades are audited for legal compliance.
-          </div>
-        </div>
-
-        <div class="payments-options">
-          <div class="payment-badge">
-            <div class="payment-badge-icon">
-              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/>
-              </svg>
-            </div>
-            <div class="payment-badge-info">
-              <h3>Bank Transfers</h3>
-              <p>Corporate bank-to-bank settlement in USD, EUR, and AED.</p>
-            </div>
-          </div>
-
-          <div class="payment-badge">
-            <div class="payment-badge-icon">
-              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-              </svg>
-            </div>
-            <div class="payment-badge-info">
-              <h3>Mobile Money</h3>
-              <p>Direct mobile wallets integration across key African markets.</p>
-            </div>
-          </div>
-
-          <div class="payment-badge">
-            <div class="payment-badge-icon">
-              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
-              </svg>
-            </div>
-            <div class="payment-badge-info">
-              <h3>International Cards</h3>
-              <p>Secure global card processing for preorders and deposits.</p>
-            </div>
-          </div>
-
-          <div class="payment-badge">
-            <div class="payment-badge-icon">
-              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM12 6v12M9 9h6M9 15h6"/>
-              </svg>
-            </div>
-            <div class="payment-badge-info">
-              <h3>Decentralized Networks</h3>
-              <p>USDT/USDC and major crypto settlement for instant clearance.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Featured Vehicles Section -->
-  <section id="featured-cars">
-    <div class="container">
-      <div class="text-center">
-        <span class="section-tag">Direct Inventory</span>
-        <h2 class="section-title">Featured Vehicle Preorders</h2>
-        <p class="section-desc">Premium showroom vehicles sourced in Dubai and prepared for export. Inquire directly for final shipping quotes.</p>
-      </div>
-
-      <div id="featured-cars-grid" class="listings-grid">
-        <!-- Car Card 1 -->
-        <div class="listing-card">
-          <div class="listing-image-container">
-            <img class="listing-image" src="/luxury_car_export.webp" loading="lazy" decoding="async" alt="Luxury SUV Gold Edition">
-            <span class="listing-badge">Dubai Showroom</span>
-          </div>
-          <div class="listing-content">
-            <h3 class="listing-title">Infiniti QX80 VIP Gold Edition</h3>
-            <div class="listing-details">
-              <div class="listing-detail-item">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                5.6L V8 Engine
-              </div>
-              <div class="listing-detail-item">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                Export Ready
-              </div>
-              <div class="listing-detail-item">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                Dubai → Lagos / Mombasa
-              </div>
-            </div>
-            <div class="listing-price">Inquire for Pricing</div>
-            <a href="#" class="btn btn-whatsapp" onclick="triggerWhatsAppChat('Hello RPNMore, I would like to inquire about the Infiniti QX80 VIP Gold Edition preorder.'); return false;">
-              Inquire on WhatsApp
-            </a>
-          </div>
-        </div>
-
-        <!-- Car Card 2 -->
-        <div class="listing-card">
-          <div class="listing-image-container">
-            <div style="background: linear-gradient(135deg, #101f42 0%, #030712 100%); width:100%; height:100%; position:absolute; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px;">
-              <svg width="40" height="40" fill="none" stroke="var(--accent)" stroke-width="1.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/>
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l2.414 2.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17h5m10 0h-5"/>
-              </svg>
-              <span style="font-family:var(--font-heading); color:white; font-size:1.1rem; font-weight:600;">Toyota Land Cruiser 300 VXR</span>
-            </div>
-            <span class="listing-badge">Dubai Showroom</span>
-          </div>
-          <div class="listing-content">
-            <h3 class="listing-title">Toyota Land Cruiser 300 VXR</h3>
-            <div class="listing-details">
-              <div class="listing-detail-item">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                3.5L Twin Turbo
-              </div>
-              <div class="listing-detail-item">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                Zero Mileage
-              </div>
-              <div class="listing-detail-item">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                Dubai → Port Hamad / Tema
-              </div>
-            </div>
-            <div class="listing-price">Inquire for Pricing</div>
-            <a href="#" class="btn btn-whatsapp" onclick="triggerWhatsAppChat('Hello RPNMore, I would like to inquire about importing the Toyota Land Cruiser 300 VXR.'); return false;">
-              Inquire on WhatsApp
-            </a>
-          </div>
-        </div>
-
-        <!-- Car Card 3 -->
-        <div class="listing-card">
-          <div class="listing-image-container">
-            <div style="background: linear-gradient(135deg, #101f42 0%, #030712 100%); width:100%; height:100%; position:absolute; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px;">
-              <svg width="40" height="40" fill="none" stroke="var(--accent)" stroke-width="1.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/>
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l2.414 2.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17h5m10 0h-5"/>
-              </svg>
-              <span style="font-family:var(--font-heading); color:white; font-size:1.1rem; font-weight:600;">Mercedes-Benz G63 AMG</span>
-            </div>
-            <span class="listing-badge">Special Order</span>
-          </div>
-          <div class="listing-content">
-            <h3 class="listing-title">Mercedes-Benz G63 AMG</h3>
-            <div class="listing-details">
-              <div class="listing-detail-item">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                4.0L V8 Biturbo
-              </div>
-              <div class="listing-detail-item">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                Premium Spec
-              </div>
-              <div class="listing-detail-item">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                Dubai → Port Luanda / Abidjan
-              </div>
-            </div>
-            <div class="listing-price">Inquire for Pricing</div>
-            <a href="#" class="btn btn-whatsapp" onclick="triggerWhatsAppChat('Hello RPNMore, I want to request a custom preorder quote for the Mercedes G63 AMG.'); return false;">
-              Inquire on WhatsApp
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Featured Real Estate Section -->
-  <section id="featured-properties" class="payments-section">
-    <div class="container">
-      <div class="text-center">
-        <span class="section-tag">Asset Investment</span>
-        <h2 class="section-title">Verified Property Listings</h2>
-        <p class="section-desc">Vetted development opportunities with strong rental yields and clean titles in the UAE and high-growth African centers.</p>
-      </div>
-
-      <div id="featured-properties-grid" class="listings-grid">
-        <!-- Property 1 -->
-        <div class="listing-card">
-          <div class="listing-image-container">
-            <img class="listing-image" src="/luxury_real_estate.webp" loading="lazy" decoding="async" alt="Luxury Dubai Marina Villa">
-            <span class="listing-badge">Dubai Residence</span>
-          </div>
-          <div class="listing-content">
-            <h3 class="listing-title">Elite Palm Waterfront Villa</h3>
-            <div class="listing-details">
-              <div class="listing-detail-item">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                5 Bedrooms
-              </div>
-              <div class="listing-detail-item">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                9.5% Est. Net ROI
-              </div>
-              <div class="listing-detail-item">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                Crypto Payment Supported
-              </div>
-            </div>
-            <div class="listing-price">Inquire for Price</div>
-            <a href="#" class="btn btn-whatsapp" onclick="triggerWhatsAppChat('Hello RPNMore, I would like to receive details on the Elite Palm Waterfront Villa listing.'); return false;">
-              Inquire on WhatsApp
-            </a>
-          </div>
-        </div>
-
-        <!-- Property 2 -->
-        <div class="listing-card">
-          <div class="listing-image-container">
-            <div style="background: linear-gradient(135deg, #101f42 0%, #030712 100%); width:100%; height:100%; position:absolute; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px;">
-              <svg width="40" height="40" fill="none" stroke="var(--accent)" stroke-width="1.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
-              </svg>
-              <span style="font-family:var(--font-heading); color:white; font-size:1.1rem; font-weight:600;">Eko Atlantic Luxury Suite</span>
-            </div>
-            <span class="listing-badge">Lagos, Nigeria</span>
-          </div>
-          <div class="listing-content">
-            <h3 class="listing-title">Eko Atlantic Horizon Suite</h3>
-            <div class="listing-details">
-              <div class="listing-detail-item">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                3 Bedrooms
-              </div>
-              <div class="listing-detail-item">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                12% Rental Yield
-              </div>
-              <div class="listing-detail-item">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                Vetted Developer
-              </div>
-            </div>
-            <div class="listing-price">Inquire for Price</div>
-            <a href="#" class="btn btn-whatsapp" onclick="triggerWhatsAppChat('Hello RPNMore, I would like to receive details on the Eko Atlantic Horizon Suite listing.'); return false;">
-              Inquire on WhatsApp
-            </a>
-          </div>
-        </div>
-
-        <!-- Property 3 -->
-        <div class="listing-card">
-          <div class="listing-image-container">
-            <div style="background: linear-gradient(135deg, #101f42 0%, #030712 100%); width:100%; height:100%; position:absolute; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px;">
-              <svg width="40" height="40" fill="none" stroke="var(--accent)" stroke-width="1.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
-              </svg>
-              <span style="font-family:var(--font-heading); color:white; font-size:1.1rem; font-weight:600;">Kigali Heights Commercial Plot</span>
-            </div>
-            <span class="listing-badge">Kigali, Rwanda</span>
-          </div>
-          <div class="listing-content">
-            <h3 class="listing-title">Kigali Heights Commercial Land</h3>
-            <div class="listing-details">
-              <div class="listing-detail-item">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                12,000 sq ft
-              </div>
-              <div class="listing-detail-item">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                Zoned Commercial
-              </div>
-              <div class="listing-detail-item">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                Clean Title Deed
-              </div>
-            </div>
-            <div class="listing-price">Inquire for Price</div>
-            <a href="#" class="btn btn-whatsapp" onclick="triggerWhatsAppChat('Hello RPNMore, I would like to receive details on the Kigali Heights Commercial Plot.'); return false;">
-              Inquire on WhatsApp
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- AI & Business Automation Section -->
-  <section id="ai-solutions" class="ai-automation-section">
-    <div class="container">
-      <div class="ai-grid">
-        <div>
-          <span class="section-tag">Digital Transformation</span>
-          <h2 class="section-title">Modern AI & Business Automation</h2>
-          <p class="section-desc" style="text-align: left; margin-left: 0; margin-bottom: 2rem;">
-            We implement high-impact digital systems to help businesses streamline cross-border trade, client management, and transactions.
-          </p>
-          
-          <div class="ai-feature-list">
-            <div class="ai-feature-item">
-              <div class="ai-feature-icon">
-                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                </svg>
-              </div>
-              <div class="ai-feature-text">
-                <h3>Workflow Automation</h3>
-                <p>Build custom automated connections between shipping carriers, CRM platforms, and client notification channels to reduce labor overhead.</p>
-              </div>
-            </div>
-
-            <div class="ai-feature-item">
-              <div class="ai-feature-icon">
-                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                </svg>
-              </div>
-              <div class="ai-feature-text">
-                <h3>AI-Driven Customer Agents</h3>
-                <p>Deploy AI chatbots capable of pre-qualifying leads, sharing listings, answering import regulations, and sending warm chats to WhatsApp.</p>
-              </div>
-            </div>
-
-            <div class="ai-feature-item">
-              <div class="ai-feature-icon">
-                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                </svg>
-              </div>
-              <div class="ai-feature-text">
-                <h3>Digital Financial Rails</h3>
-                <p>Integrate automated payment confirmation nodes for bank wires, mobile money payments, and cryptocurrency settlements.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="glass-card">
-          <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem;">Request Automation Consultation</h3>
-          <p style="margin-bottom: 2rem;">Let our engineering team build systems to eliminate operational friction in your trade workflows.</p>
-          
-          <form id="ai-inquiry-form" class="contact-form">
-            <div class="form-group">
-              <label for="ai-client-name">Your Name</label>
-              <input type="text" id="ai-client-name" class="form-control" placeholder="John Doe" required>
-            </div>
-            
-            <div class="form-group">
-              <label for="ai-business-name">Business Name / Sector</label>
-              <input type="text" id="ai-business-name" class="form-control" placeholder="E-commerce / Logistics" required>
-            </div>
-
-            <div class="form-group">
-              <label for="ai-need">What would you like to automate?</label>
-              <textarea id="ai-need" class="form-control" placeholder="E.g., Automated WhatsApp notifications when a container updates..." required></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-whatsapp">
-              Submit & Consult on WhatsApp
-            </button>
+    <section id="ghana-property-desk" class="commerce-section">
+      <div class="container">
+        <div class="commerce-heading"><h2>Ghana Diaspora Property Desk</h2><p>Build a budget in Ghana cedis using quotes for your location and property.</p></div>
+        <div class="commerce-split">
+          <form id="ghana-calculator" method="post" class="home-card commerce-form">
+            <label>What are you planning?<select name="mode">
+              <option value="land">Land purchase</option><option value="build">Construction</option>
+              <option value="rent">Rental</option><option value="purchase">Property purchase</option><option value="relocate">Relocation</option>
+            </select></label>
+            <label><span id="ghana-price-label">Quoted price for the plot</span><input name="price" type="number" min="0.01" max="1000000000" step="0.01" required inputmode="decimal"></label>
+            <label id="ghana-units-label" hidden><span></span><input name="units" type="number" min="0.01" max="100000" step="0.01" inputmode="decimal" disabled></label>
+            <label>Other estimated expenses (GHS)<input name="extras" type="number" min="0" max="1000000000" step="0.01" inputmode="decimal"></label>
+            <label id="ghana-search-label" class="commerce-check"><input name="search" type="checkbox"> Include the published Greater Accra consolidated search fee (GH₵237.50, qualifying plot up to 0.5 hectares)</label>
+            <button class="btn btn-primary" type="submit">Calculate estimate</button>
+            <p id="ghana-result" aria-live="polite" hidden></p>
           </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Blog/Insights Section (SEO Engine) -->
-  <section id="blog-preview" class="payments-section">
-    <div class="container">
-      <div class="text-center">
-        <span class="section-tag">SEO & Authority</span>
-        <h2 class="section-title">Guides, Updates & Scam Awareness</h2>
-        <p class="section-desc">Understand cross-border logistics, payment frameworks, and real estate regulations for global trade and investment.</p>
-      </div>
-
-      <div id="blog-preview-grid" class="blog-grid">
-        <!-- Blog Card 1 -->
-        <div class="blog-card">
-          <div class="blog-image-wrap">
-            <div class="blog-image-placeholder">
-              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-            </div>
-          </div>
-          <div class="blog-card-content">
-            <div class="blog-meta">
-              <span>May 18, 2026</span>
-              <span>•</span>
-              <span>Import Guide</span>
-            </div>
-            <h3 class="blog-card-title"><a href="/blog.html">How to Safely Preorder and Export a Car from Dubai to Africa</a></h3>
-            <p class="blog-card-excerpt">A comprehensive breakdown of sourcing, local inspections, port options (Lagos, Mombasa, Tema), and calculating true shipping costs without hidden fees.</p>
-            <a href="/blog.html" class="read-more">Read Guide →</a>
-          </div>
-        </div>
-
-        <!-- Blog Card 2 -->
-        <div class="blog-card">
-          <div class="blog-image-wrap">
-            <div class="blog-image-placeholder">
-              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-            </div>
-          </div>
-          <div class="blog-card-content">
-            <div class="blog-meta">
-              <span>April 29, 2026</span>
-              <span>•</span>
-              <span>Payments Education</span>
-            </div>
-            <h3 class="blog-card-title"><a href="/blog.html">Understanding Compliance: Settle UAE-Africa Invoices via Stablecoins</a></h3>
-            <p class="blog-card-excerpt">How modern companies use USDT as a payment method for invoices to bypass slow bank channels, while adhering to compliance and tax reporting requirements.</p>
-            <a href="/blog.html" class="read-more">Read Guide →</a>
-          </div>
-        </div>
-
-        <!-- Blog Card 3 -->
-        <div class="blog-card">
-          <div class="blog-image-wrap">
-            <div class="blog-image-placeholder">
-              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-            </div>
-          </div>
-          <div class="blog-card-content">
-            <div class="blog-meta">
-              <span>March 12, 2026</span>
-              <span>•</span>
-              <span>Scam Awareness</span>
-            </div>
-            <h3 class="blog-card-title"><a href="/blog.html">Avoid Common Cross-Border Trade Scams: Sourcing Verified Listings</a></h3>
-            <p class="blog-card-excerpt">Learn the red flags of fake Dubai car showrooms, suspicious escrow agents, and key checks to run before wiring any international funds.</p>
-            <a href="/blog.html" class="read-more">Read Guide →</a>
+          <div class="home-card">
+            <h3>What to verify</h3>
+            <p id="ghana-checks">Verify the seller’s authority, site plan, boundaries, encumbrances and permitted use with an independent lawyer and licensed surveyor.</p>
+            <p><strong>Budget separately for</strong> <span id="ghana-extras">legal review, survey, registration and applicable taxes</span>.</p>
+            <p>The estimate uses your quotes and selected fees. Confirm current fees directly and have a qualified local professional verify ownership before paying.</p>
+            <ul class="commerce-sources">
+              <li><a href="https://www.lc.gov.gh/fees-charges/">Lands Commission fees ↗</a></li>
+              <li><a href="https://www2.statsghana.gov.gh/pbci.html">Ghana Statistical Service building costs ↗</a></li>
+            </ul>
+            <a href="#service-enquiry" data-enquiry="ghana-land" id="ghana-enquiry">Enquire about your plans ↗</a>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="text-center" style="margin-top: 3rem;">
-        <a href="/blog.html" class="btn btn-secondary">Explore Insights Engine</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Gallery Section -->
-  <section class="gallery-section">
-    <div class="container">
-      <div class="text-center" style="margin-bottom: 3rem;">
-        <span class="section-tag">Visual Proof</span>
-        <h2 class="section-title">Gallery</h2>
-        <p class="section-desc">A glimpse into our Dubai operations, showroom inspections, and delivered assets.</p>
-      </div>
-
-      <div class="gallery-grid">
-        <div class="gallery-card">
-          <img src="/luxury_car_export.webp" loading="lazy" decoding="async" alt="Dubai Showroom Vehicle">
-          <span class="gallery-label">Dubai Showroom</span>
+    <section class="commerce-section commerce-alt" aria-labelledby="commerce-trade">
+      <div class="container">
+        <div class="commerce-heading"><h2 id="commerce-trade">Trade &amp; international property</h2></div>
+        <div class="commerce-three">
+          <article class="home-card" id="featured-cars"><h3>DBG — Dobuygoods</h3><p>Vehicle sourcing, preorders and export.</p><a href="/cars.html" data-service-click="dbg">Explore vehicles ↗</a></article>
+          <article class="home-card" id="featured-properties"><h3>International property</h3><p>Property consulting and cross-border investment enquiries.</p><a href="/real-estate.html" data-service-click="international-property">Meet our property consultant ↗</a></article>
+          <article class="home-card" id="payments"><h3>Payments &amp; compliance</h3><p>Ask about bank transfers, mobile money, international cards and eligible digital payments.</p><a href="/blog.html">Read the payment guides ↗</a></article>
         </div>
-        <div class="gallery-card">
-          <img src="/luxury_real_estate.webp" loading="lazy" decoding="async" alt="Verified Property">
-          <span class="gallery-label">Verified Properties</span>
+      </div>
+    </section>
+
+    <section id="trust" class="commerce-section">
+      <div class="container">
+        <div class="commerce-heading"><h2>Work with RPNMore</h2><a href="/about.html">About the company ↗</a></div>
+        <div class="commerce-three">
+          <article class="home-card"><h3>Dubai and Accra</h3><p>Contact our team for cross-border projects.</p><a href="/contact.html">Find our offices ↗</a></article>
+          <article class="home-card"><h3>Due diligence</h3><p>Review the parties, documents and payment terms before committing.</p><a href="#ghana-property-desk">See property checks ↗</a></article>
+          <article class="home-card"><h3>Project portfolio</h3><p>Explore website, AI and workflow projects.</p><a href="/our-works.html">View portfolio ↗</a></article>
         </div>
-        <div class="gallery-card">
-          <div class="gallery-placeholder" style="background: linear-gradient(135deg, #101f42 0%, #030712 100%); display:flex; align-items:center; justify-content:center;">
-            <svg width="60" height="60" fill="none" stroke="var(--accent)" stroke-width="1.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
-            </svg>
+      </div>
+    </section>
+
+    <section id="service-enquiry" class="commerce-section commerce-alt">
+      <div class="container commerce-split">
+        <div class="commerce-heading"><div><h2>Send an enquiry</h2><p>Tell us what you need and we’ll follow up by email.</p></div></div>
+        <form id="service-enquiry-form" method="post" class="home-card commerce-form">
+          <label>Service<select name="service" required><option value="">Choose a service</option></select></label>
+          <div class="commerce-two">
+            <label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required maxlength="100"></label>
           </div>
-          <span class="gallery-label">Client Handover</span>
+          <label>Project details<textarea name="message" rows="4" required maxlength="2000"></textarea></label>
+          <label class="commerce-check"><input type="checkbox" name="consent" required> I agree to be contacted about my enquiry and to have it recorded in RPNMore’s workspace.</label>
+          <button type="submit" class="btn btn-primary">Send enquiry</button>
+          <p id="service-enquiry-feedback" role="status" hidden></p>
+          <a href="/contact.html">Other ways to contact us ↗</a>
+        </form>
+      </div>
+    </section>
+
+    <section id="blog-preview" class="commerce-section">
+      <div class="container">
+        <div class="commerce-heading"><h2>Latest insights</h2><a href="/blog.html">All insights ↗</a></div>
+        <div id="commerce-insights" class="commerce-three">
+          <a class="home-card" href="/blog.html">Safely preorder and export a car from Dubai to Africa ↗</a>
+          <a class="home-card" href="/blog.html">Settle UAE–Africa invoices via stablecoins ↗</a>
+          <a class="home-card" href="/blog.html">Avoid common cross-border trade scams ↗</a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Final CTA Section -->
-  <section class="cta-section">
-    <div class="cta-glow"></div>
-    <div class="container cta-container">
-      <span class="section-tag">Unlock Growth</span>
-      <h2>Ready to Build Wealth Across Borders?</h2>
-      <p>Consult with our team on WhatsApp today. Sourced vehicles, high-ROI property listings, and digital automation tools are just a chat away.</p>
-      
-      <div class="hero-ctas">
-        <a href="#" class="btn btn-whatsapp" onclick="triggerWhatsAppChat('Hello RPNMore, I would like to schedule a wealth consultation.'); return false;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 4px;">
-            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.424 2.5 1.134 3.473l-.74 2.707 2.769-.726c.937.51 2.006.804 3.143.804 3.181 0 5.767-2.586 5.768-5.767C18.4 8.758 15.814 6.172 12.031 6.172zm3.861 8.307c-.22.619-1.285 1.15-1.774 1.215-.449.06-1.021.079-1.65-.125-.9-.292-1.921-.77-2.656-1.504-.733-.733-1.21-1.758-1.503-2.656-.208-.63-.189-1.201-.129-1.65.065-.489.596-1.554 1.214-1.774.22-.079.44-.069.579.05.139.119.469.752.509.832.04.08.06.178.01.277-.05.1-.1.218-.188.317-.079.1-.168.218-.069.386.1.168.435.713.93 1.158.643.574 1.188.752 1.356.842.168.09.267.079.366-.03.1-.109.436-.505.545-.673.109-.168.218-.139.366-.089.15.05.94.445 1.109.525.168.08.277.119.317.188.04.07.04.406-.178 1.026z"/>
-          </svg>
-          WhatsApp Consultation
-        </a>
-        <a href="/cars.html" class="btn btn-secondary">Explore Cars</a>
-        <a href="/real-estate.html" class="btn btn-secondary">Explore Properties</a>
-      </div>
-    </div>
-  </section>
-
+    </section>
   </main>
-
-  <!-- Footer -->
   <footer>
     <div class="container">
       <div class="footer-grid">

@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   }
-  loadHeroImages().then(initHomeHeroSlides);
+  if (document.querySelector('.hero-bg[data-page]')) loadHeroImages().then(initHomeHeroSlides);
   initSavingsCalculator();
 
   // Bind generic WhatsApp CTA buttons
@@ -556,7 +556,7 @@ function renderBook(book) {
 
 function initDynamicContent() {
   const path = window.location.pathname;
-  if (path === '/' || path === '/index.html') initIndexPage();
+  if ((path === '/' || path === '/index.html') && !document.querySelector('.commerce-home')) initIndexPage();
   else if (path === '/cars.html') initCarsPage();
   else if (path === '/real-estate.html') initRealEstatePage();
   else if (path === '/blog.html') initBlogPage();

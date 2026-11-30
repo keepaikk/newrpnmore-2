@@ -10,6 +10,7 @@ import multer from 'multer';
 import fs from 'fs';
 
 import leadsRouter from './routes/leads.js';
+import { commerceRouter } from './routes/commerce.js';
 import { blogPublisherRouter } from './routes/blog-publisher.js';
 import cmsRouter, { listPublishedBlogPosts } from './routes/cms.js';
 import { requireAuth, requireAuthPage, loginHandler, logoutHandler } from './middleware/auth.js';
@@ -30,6 +31,13 @@ if (IS_PROD) app.set('trust proxy', 1);
 
 /* ─── Gzip Compression ─── */
 app.use(compression());
+
+if (process.env.RPNMORE_COMMERCE_ENV === 'staging') {
+  app.use((_req, res, next) => {
+    res.set('X-Robots-Tag', 'noindex, nofollow');
+    next();
+  });
+}
 
 /* ─── Security Headers (Helmet) ─── */
 app.use(helmet({
@@ -165,6 +173,7 @@ app.use('/uploads', express.static(uploadsDir));
 
 // Leads API
 app.use('/api/leads', leadsRouter);
+app.use('/api/commerce', commerceRouter);
 
 // Telegram bot webhook
 app.use('/api/telegram', telegramRouter);
