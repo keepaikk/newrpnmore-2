@@ -11,7 +11,7 @@ import fs from 'fs';
 
 import leadsRouter from './routes/leads.js';
 import { blogPublisherRouter } from './routes/blog-publisher.js';
-import cmsRouter from './routes/cms.js';
+import cmsRouter, { listPublishedBlogPosts } from './routes/cms.js';
 import { requireAuth, requireAuthPage, loginHandler, logoutHandler } from './middleware/auth.js';
 import { prisma } from './lib/prisma.js';
 import { router as telegramRouter, registerWebhook } from './routes/telegram.js';
@@ -192,6 +192,7 @@ app.get('/api/health', async (_req, res) => {
 });
 
 app.use('/api/publisher', blogPublisherRouter);
+app.get('/api/blog/posts', listPublishedBlogPosts);
 
 // CMS API — GET is public (frontend reads), POST/PUT/DELETE require admin auth
 app.use('/api/cms', (req, res, next) => {

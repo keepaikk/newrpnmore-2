@@ -36,12 +36,17 @@ const HERO_FIELDS = ['page','imageUrl','altText','active'];
 const BOOK_FIELDS = ['title','author','description','coverImageUrl','pdfUrl','gumroadUrl','publishedYear','category','price','featured'];
 
 // Blog Posts
-router.get('/blog-posts', asyncHandler(async (req, res) => {
-  res.set('Cache-Control', 'private, no-store');
-  const where = req.session?.authenticated ? {} : { published: true };
-  const posts = await prisma.blogPost.findMany({ where, orderBy: { createdAt: 'desc' } });
-  res.json(posts);
-}));
+function listBlogPosts({ includeAdminDrafts = false } = {}) {
+  return asyncHandler(async (req, res) => {
+    res.set('Cache-Control', 'private, no-store');
+    const where = includeAdminDrafts && req.session?.authenticated ? {} : { published: true };
+    const posts = await prisma.blogPost.findMany({ where, orderBy: { createdAt: 'desc' } });
+    res.json(posts);
+  });
+}
+
+export const listPublishedBlogPosts = listBlogPosts();
+router.get('/blog-posts', listBlogPosts({ includeAdminDrafts: true }));
 
 router.get('/blog-posts/:id', asyncHandler(async (req, res) => {
   res.set('Cache-Control', 'private, no-store');

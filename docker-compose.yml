@@ -16,6 +16,7 @@ services:
       - "3000:3000"
     environment:
       - NODE_ENV=production
+      - BLOG_PUBLISHER_TOKEN
       - DATABASE_URL=postgresql://rpnmore:rpnmore_secret@db:5432/rpnmore_db?schema=public
     depends_on:
       - db
