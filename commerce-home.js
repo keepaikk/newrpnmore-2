@@ -111,5 +111,16 @@ async function loadInsights() {
   }));
 }
 
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add('is-entering');
+      observer.unobserve(target);
+    }
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.quick-card').forEach(card => observer.observe(card));
+}
+
 updateCalculator();
 void loadInsights().catch(() => {});
