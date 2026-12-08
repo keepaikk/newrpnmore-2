@@ -2432,6 +2432,8 @@ article img {
   .eunice-education-item {
     flex-direction: column;
     gap: 0.75rem;
+  }
+}
 
 .home-page :is(.btn-whatsapp, .floating-whatsapp) {
   color: var(--bg-darker);
