@@ -1,25 +1,27 @@
 import { aiPrice, quickPrice, quickServices } from './backend/shared/service-catalog.js';
 
 const icons = {
-  website: 'M3 5h18v14H3z M3 9h18',
-  audit: 'M14 14l5 5 M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0z',
-  'landing-page': 'M4 4h16v16H4z M8 8h8 M8 12h8 M8 16h4',
-  chatbot: 'M3 5h18v12H9l-4 3v-3H3z M8 11h1 M12 11h1 M16 11h1',
-  'social-scheduling': 'M4 6h16v14H4z M8 3v6 M16 3v6 M4 11h16',
-  'business-email': 'M3 5h18v14H3z M3 6l9 7 9-7',
-  'lead-form': 'M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h4',
-  workflow: 'M3 4h7v6H3z M14 14h7v6h-7z M6 10v7h8 M14 7h7',
+  'automation-starter': 'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z',
+  'business-growth': 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6 M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
+  'enterprise-ai': 'M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z',
+  'private-ai': 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z',
 };
 
 export function renderCatalog(html) {
+  const minService = quickServices.reduce((min, service) => {
+    if (!service.setup) return min;
+    return (!min.setup || service.setup < min.setup) ? service : min;
+  });
+
   return html.replace(/%%AI_PRICE:([A-Za-z]+)%%/g, (_, id) => aiPrice(id))
-    .replace('%%QUICK_MIN%%', quickPrice(quickServices.reduce((min, service) => service.price < min.price ? service : min)))
+    .replace('%%QUICK_MIN%%', quickPrice(minService))
     .replace('%%QUICK_SERVICES%%', () => quickServices.map(service => `
       <article class="home-card quick-card">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="${icons[service.id]}"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="${icons[service.id] || icons['automation-starter']}"/></svg>
         <h3>${service.name}</h3>
-        <p class="home-price">From <strong>${quickPrice(service)}</strong></p>
-        <details><summary>Scope and limits</summary><p>${service.includes}</p><p>${service.excludes}</p></details>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.75rem;">${service.description}</p>
+        <p class="home-price">${service.setup ? `<strong>${'$' + service.setup.toLocaleString('en-US')} setup</strong> + <strong>${'$' + service.monthly.toLocaleString('en-US')}/month</strong>` : '<strong>Custom pricing</strong>'}</p>
+        <details><summary>What's included</summary><p>${service.features}</p></details>
         <a href="/#service-enquiry" data-enquiry="${service.id}">Enquire <span aria-hidden="true">↗</span></a>
       </article>`).join(''));
 }

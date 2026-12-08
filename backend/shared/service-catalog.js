@@ -1,13 +1,9 @@
 export const quickServices = [
-  ['website', 'Single-page website', 99, false, 'One responsive page with up to five sections and one revision.', 'Client supplies copy and images. Hosting, domain, ecommerce and custom integrations are separate.'],
-  ['audit', 'Website audit', 19, false, 'One URL reviewed for usability, performance and basic SEO. Includes a prioritized checklist.', 'Implementation, security testing and sitewide crawling are separate.'],
-  ['landing-page', 'Landing page', 79, false, 'One campaign page with one primary call to action and one revision.', 'Client supplies content. Hosting, paid ads and A/B testing are separate.'],
-  ['chatbot', 'Basic AI chatbot', 49, true, 'One web widget using up to 20 approved FAQs and 250 conversations per month.', 'Custom integrations, live-agent handoff and extra usage require a separate quote.'],
-  ['social-scheduling', 'Social media scheduling', 99, true, 'Schedule up to 12 client-approved posts per month across up to two eligible accounts.', 'Content creation, community management, ads and paid platform fees are separate.'],
-  ['business-email', 'Business email setup', 29, false, 'Configure one mailbox on one existing domain and verify mail DNS records.', 'Domain registration, mailbox subscriptions and mail migration are separate.'],
-  ['lead-form', 'Lead capture form', 39, false, 'One form with up to five fields and delivery to one inbox.', 'CRM integrations, hosting and paid form subscriptions are separate.'],
-  ['workflow', 'Simple workflow setup', 99, false, 'One trigger and up to two actions across two supported apps, using client-owned accounts.', 'Custom code, ongoing monitoring and third-party subscription or usage fees are separate.'],
-].map(([id, name, price, monthly, includes, excludes]) => ({id, name, price, monthly, includes, excludes}));
+  ['automation-starter', 'Automation Starter', 350, 199, 'For businesses beginning their automation journey.', 'Business workflow automation, lead capture and follow-up automation, basic system integrations, automation monitoring.'],
+  ['business-growth', 'Business AI Growth', 1250, 799, 'For businesses ready to introduce AI into daily operations.', 'AI customer support assistant, lead qualification and management, advanced workflow automation, CRM integration, reporting.'],
+  ['enterprise-ai', 'Enterprise AI', 3000, 1200, 'For businesses requiring advanced automation and intelligent systems.', 'Advanced AI agents, multiple workflow automations, enterprise system integrations, custom dashboards, advanced support.'],
+  ['private-ai', 'Private AI Production', null, null, 'For organisations requiring custom private AI infrastructure.', 'Private AI infrastructure, custom AI agents and systems, business-specific integrations, custom deployment and support.'],
+].map(([id, name, setup, monthly, description, features]) => ({id, name, setup, monthly, description, features}));
 
 export const aiPackages = {
   automationStarter: { setup: 350, monthly: 199 },
@@ -28,7 +24,7 @@ export const ghanaServices = {
 };
 
 const usd = (amount) => '$' + amount.toLocaleString('en-US');
-export const quickPrice = ({price, monthly}) => usd(price) + (monthly ? '/month' : '');
+export const quickPrice = ({setup, monthly}) => setup ? `${usd(setup)} setup + ${usd(monthly)}/month` : 'Custom pricing';
 export function aiPrice(id) {
   const { setup, monthly } = aiPackages[id];
   return setup ? `${usd(setup)} setup + ${usd(monthly)}/month` : 'Custom quote';
