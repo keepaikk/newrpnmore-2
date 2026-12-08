@@ -165,14 +165,23 @@ document.addEventListener('DOMContentLoaded', () => {
       const propertyInterest = document.getElementById('prop-interest')?.value || '';
       const budget = document.getElementById('prop-budget')?.value || '';
       const timeline = document.getElementById('prop-timeline')?.value || '';
+      const email = document.getElementById('prop-email')?.value || '';
+      const whatsapp = document.getElementById('prop-whatsapp')?.value || '';
+      const propertyType = document.getElementById('prop-type')?.value || '';
+      const message = document.getElementById('prop-message')?.value || '';
 
-      await postLead('property', { name, propertyInterest, budget, timeline });
+      await postLead('property', { name, propertyInterest, budget, timeline, email, whatsapp, propertyType, message });
 
-      const whatsappText = `*RPNMore Real Estate Inquiry*\n\n` +
+      let whatsappText = `*RPNMore Real Estate Inquiry*\n\n` +
                            `• *Name:* ${name}\n` +
                            `• *Property/Location Interest:* ${propertyInterest}\n` +
-                           `• *Investment Budget:* ${budget}\n` +
-                           `• *Timeline:* ${timeline}`;
+                           `• *Budget:* ${budget || 'Not specified'}`;
+
+      if (email) whatsappText += `\n• *Email:* ${email}`;
+      if (whatsapp) whatsappText += `\n• *WhatsApp:* ${whatsapp}`;
+      if (propertyType) whatsappText += `\n• *Property Type:* ${propertyType}`;
+      if (timeline) whatsappText += `\n• *Timeline:* ${timeline}`;
+      if (message) whatsappText += `\n\n*Message:*\n${message}`;
 
       window.triggerWhatsAppChat(whatsappText);
     });
