@@ -83,10 +83,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const res = await fetch(`${API_BASE}/api/hero-images/${page}`);
         if (res.ok) {
           const data = await res.json();
-          if (data.imageUrl) {
+          if (data && data.imageUrl) {
             el.style.backgroundImage = `url('${escapeHtml(data.imageUrl)}')`;
           }
-          if (data.altText && el.alt !== undefined) {
+          if (data && data.altText && el.alt !== undefined) {
             el.alt = data.altText;
           }
         }
@@ -95,7 +95,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   }
-  loadHeroImages();
+  if (document.querySelector('.hero-bg[data-page], .commerce-hero-media[data-page]')) loadHeroImages().then(initHomeHeroSlides);
+  initSavingsCalculator();
 
   // Bind generic WhatsApp CTA buttons
   const whatsappButtons = document.querySelectorAll('[data-whatsapp-trigger]');
@@ -159,7 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Intercept Property Inquiry Form
   const propInquiryForm = document.getElementById('property-inquiry-form');
   if (propInquiryForm) {
-    propInquiryForm.addEventListener('submit', async (e) => {
+    propInquiryForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('prop-client-name')?.value || '';
       const propertyInterest = document.getElementById('prop-interest')?.value || '';
@@ -170,9 +171,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const propertyType = document.getElementById('prop-type')?.value || '';
       const message = document.getElementById('prop-message')?.value || '';
 
-      await postLead('property', { name, propertyInterest, budget, timeline, email, whatsapp, propertyType, message });
-
-      let whatsappText = `*RPNMore Real Estate Inquiry*\n\n` +
+      let whatsappText = `*RPNMore Property Inquiry*\n\n` +
                            `• *Name:* ${name}\n` +
                            `• *Property/Location Interest:* ${propertyInterest}\n` +
                            `• *Budget:* ${budget || 'Not specified'}`;
@@ -183,7 +182,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (timeline) whatsappText += `\n• *Timeline:* ${timeline}`;
       if (message) whatsappText += `\n\n*Message:*\n${message}`;
 
+      // Open within the click gesture; capture the lead in the background.
       window.triggerWhatsAppChat(whatsappText);
+      postLead('property', { name, propertyInterest, budget, timeline, email, whatsapp, propertyType, message }).catch(() => {});
     });
   }
 
@@ -219,7 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Elements to animate on scroll
   const revealSelectors = [
-    '.glass-card',
+    '.glass-card:not(#consultant-profile *)',
     '.listing-card',
     '.blog-card',
     '.testimonial-card',
@@ -251,6 +252,123 @@ document.addEventListener('DOMContentLoaded', () => {
   // CMS Dynamic Content Injection
   initDynamicContent();
 });
+
+function initHomeHeroSlides() {
+  const background = document.getElementById('hero-bg');
+  const slide = document.getElementById('home-hero-slide');
+  const toggle = document.getElementById('home-hero-toggle');
+  if (!background || !slide || !toggle) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const menuBackgrounds = {
+    cars: '/luxury_car_export.webp',
+    'real-estate': '/luxury_real_estate.webp',
+    'digital-services': '/hero_wealth_bridge.webp',
+    blog: '/luxury_real_estate.webp',
+    'our-works': '/hero_wealth_bridge.webp',
+    books: null,
+  };
+  const firstBackground = background.style.backgroundImage;
+  let backgrounds;
+  let next = 0;
+  let timer;
+  let paused = false;
+  let busy = false;
+
+  function schedule() {
+    clearTimeout(timer);
+    if (!paused && !busy && !reducedMotion.matches && !document.hidden) {
+      timer = setTimeout(advance, 6500);
+    }
+  }
+
+  async function advance() {
+    busy = true;
+    try {
+      if (!backgrounds) {
+        const custom = await fetchCMS('hero-images');
+        const sources = Object.entries(menuBackgrounds).map(([page, fallback]) =>
+          custom?.find?.(image => image.page === page)?.imageUrl || fallback
+        );
+        backgrounds = [...new Set([firstBackground, ...sources.filter(Boolean).map(url => `url(${JSON.stringify(url)})`)])];
+        next = 1;
+      }
+      if (backgrounds.length < 2) return;
+
+      const target = backgrounds[next];
+      next = (next + 1) % backgrounds.length;
+      const image = new Image();
+      image.src = target.slice(5, -2);
+      await image.decode();
+      if (paused || reducedMotion.matches || document.hidden) return;
+
+      slide.style.backgroundImage = target;
+      const animation = slide.animate([
+        { opacity: 0 },
+        { opacity: 1 },
+      ], { duration: 1250, easing: 'ease-in-out', fill: 'forwards' });
+      await animation.finished;
+      background.style.backgroundImage = target;
+      animation.cancel();
+      slide.style.backgroundImage = '';
+    } catch {
+      // Keep displaying the current image if the next one cannot load.
+    } finally {
+      busy = false;
+      schedule();
+    }
+  }
+
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    toggle.textContent = paused ? 'Play slideshow' : 'Pause slideshow';
+    schedule();
+  });
+  function syncMotionPreference() {
+    toggle.hidden = reducedMotion.matches;
+    schedule();
+  }
+  reducedMotion.addEventListener('change', syncMotionPreference);
+  document.addEventListener('visibilitychange', schedule);
+  syncMotionPreference();
+}
+
+function initSavingsCalculator() {
+  const form = document.getElementById('ai-savings-form');
+  if (!form) return;
+
+  const amount = new Intl.NumberFormat('en-US', {
+    style: 'currency', currency: 'USD', maximumFractionDigits: 0,
+  });
+  const hours = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+  const result = document.getElementById('ai-savings-result');
+  const examples = {
+    email: { tasks: 100, minutes: 5, hourlyCost: 30, automated: 50 },
+    leads: { tasks: 40, minutes: 12, hourlyCost: 45, automated: 60 },
+    reports: { tasks: 6, minutes: 45, hourlyCost: 50, automated: 70 },
+  };
+  for (const button of form.querySelectorAll('[data-savings-example]')) {
+    button.addEventListener('click', () => {
+      const example = examples[button.dataset.savingsExample];
+      for (const [name, value] of Object.entries(example)) {
+        form.elements[name].value = value;
+      }
+      form.requestSubmit();
+    });
+  }
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const fields = form.elements;
+    const weeklyMinutes = fields.tasks.valueAsNumber * fields.minutes.valueAsNumber;
+    const monthlyHours = weeklyMinutes * fields.automated.valueAsNumber * 52 / (60 * 100 * 12);
+    const gross = monthlyHours * fields.hourlyCost.valueAsNumber;
+    const net = gross - (fields.monthlyCost.valueAsNumber || 0);
+    result.querySelector('[data-savings-hours]').textContent = `${hours.format(monthlyHours)} hours`;
+    result.querySelector('[data-savings-gross]').textContent = amount.format(gross);
+    result.querySelector('[data-savings-net]').textContent = amount.format(net);
+    result.hidden = false;
+  });
+}
 
 // --- CMS Dynamic Content Helpers ---
 
@@ -348,11 +466,12 @@ function renderPropertyCard(prop) {
 
 function renderBlogPost(post, compact = false) {
   const safeTitle = escapeHtml(post.title);
+  const postAnchor = `post-${encodeURIComponent(post.slug)}`;
   if (compact) {
     return `
       <div class="blog-card">
         <div class="blog-image-wrap">
-          <img src="${escapeHtml(post.imageUrl || '/hero_wealth_bridge.png')}" alt="${safeTitle}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;display:block;">
+          <img src="${escapeHtml(post.imageUrl || '/hero_wealth_bridge.webp')}" alt="${safeTitle}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;display:block;">
         </div>
         <div class="blog-card-content">
           <div class="blog-meta">
@@ -360,20 +479,20 @@ function renderBlogPost(post, compact = false) {
             <span>•</span>
             <span>${escapeHtml(post.category || 'General')}</span>
           </div>
-          <h3 class="blog-card-title"><a href="/blog.html">${safeTitle}</a></h3>
+          <h3 class="blog-card-title"><a href="/blog.html#${postAnchor}">${safeTitle}</a></h3>
           <p class="blog-card-excerpt">${escapeHtml(post.excerpt || '')}</p>
-          <a href="/blog.html" class="read-more">Read Guide →</a>
+          <a href="/blog.html#${postAnchor}" class="read-more">Read Guide →</a>
         </div>
       </div>
     `;
   }
 
-  const fallbackImage = '/hero_wealth_bridge.png';
+  const fallbackImage = '/hero_wealth_bridge.webp';
   const imageSrc = post.imageUrl || fallbackImage;
   const imageHtml = `<div style="width:100%;height:280px;overflow:hidden;border-radius:12px;margin-bottom:1rem;"><img src="${escapeHtml(imageSrc)}" alt="${safeTitle}" style="width:100%;height:100%;object-fit:cover;display:block;"></div>`;
 
   return `
-    <article class="glass-card" style="margin-bottom: 3rem; display: flex; flex-direction: column; gap: 1.5rem; padding: 3rem;">
+    <article id="post-${escapeHtml(post.slug)}" class="glass-card is-visible" style="scroll-margin-top: 6rem; margin-bottom: 3rem; display: flex; flex-direction: column; gap: 1.5rem; padding: 3rem;">
       ${imageHtml}
       <div class="blog-meta">
         <span>${escapeHtml(post.date || '-')}</span>
@@ -384,7 +503,7 @@ function renderBlogPost(post, compact = false) {
       </div>
       <h2 style="font-size: 2.2rem; color: white;">${safeTitle}</h2>
       <p style="font-size: 1.1rem; color: var(--text-muted);">${escapeHtml(post.excerpt || '')}</p>
-      ${post.content ? `<div style="color: var(--text-muted);">${escapeHtml(post.content)}</div>` : ''}
+      ${post.content ? `<div style="color: var(--text-muted); white-space: pre-wrap; overflow-wrap: anywhere;">${escapeHtml(post.content)}</div>` : ''}
       <div style="margin-top: 1rem; display:flex; gap:1rem; flex-wrap:wrap;">
         <a href="https://www.facebook.com/Dobuygoods" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
           Follow on Facebook
@@ -421,7 +540,7 @@ function renderTestimonial(t) {
 function renderBook(book) {
   const safeTitle = escapeHtml(book.title);
   const coverHtml = book.coverImageUrl
-    ? `<img src="${escapeHtml(book.coverImageUrl)}" alt="${safeTitle}" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;">`
+    ? `<img src="${escapeHtml(book.coverImageUrl)}" alt="${safeTitle}" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;">`
     : `<div class="book-cover-placeholder"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span style="font-size:0.85rem;font-weight:600;">Book Cover</span></div>`;
 
   const ctaHtml = book.gumroadUrl
@@ -446,7 +565,7 @@ function renderBook(book) {
 
 function initDynamicContent() {
   const path = window.location.pathname;
-  if (path === '/' || path === '/index.html') initIndexPage();
+  if ((path === '/' || path === '/index.html') && !document.querySelector('.commerce-home')) initIndexPage();
   else if (path === '/cars.html') initCarsPage();
   else if (path === '/real-estate.html') initRealEstatePage();
   else if (path === '/blog.html') initBlogPage();
@@ -537,7 +656,11 @@ async function initBlogPage() {
   if (!published.length) return;
 
   container.innerHTML = published.map(p => renderBlogPost(p, false)).join('');
-  observeNewElements(container.querySelectorAll('.glass-card'));
+  const slug = window.location.hash.slice(1);
+  if (slug.startsWith('post-')) {
+    const post = published.find(item => `post-${encodeURIComponent(item.slug)}` === slug);
+    if (post) document.getElementById(`post-${post.slug}`)?.scrollIntoView();
+  }
 
   // Wire category filter buttons
   const catButtons = document.querySelectorAll('.blog-cat-btn');
@@ -548,7 +671,6 @@ async function initBlogPage() {
       const filter = btn.dataset.category || '';
       const filtered = filter ? published.filter(p => p.category && p.category.toLowerCase().includes(filter.toLowerCase())) : published;
       container.innerHTML = filtered.map(p => renderBlogPost(p, false)).join('');
-      observeNewElements(container.querySelectorAll('.glass-card'));
     });
   });
 }

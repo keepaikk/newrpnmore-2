@@ -1,6 +1,5 @@
 import express from 'express';
 import session from 'express-session';
-import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import compression from 'compression';
@@ -11,7 +10,9 @@ import multer from 'multer';
 import fs from 'fs';
 
 import leadsRouter from './routes/leads.js';
-import cmsRouter from './routes/cms.js';
+import { commerceRouter } from './routes/commerce.js';
+import { blogPublisherRouter } from './routes/blog-publisher.js';
+import cmsRouter, { listPublishedBlogPosts } from './routes/cms.js';
 import { requireAuth, requireAuthPage, loginHandler, logoutHandler } from './middleware/auth.js';
 import { prisma } from './lib/prisma.js';
 import { router as telegramRouter, registerWebhook } from './routes/telegram.js';
@@ -30,6 +31,13 @@ if (IS_PROD) app.set('trust proxy', 1);
 
 /* ─── Gzip Compression ─── */
 app.use(compression());
+
+if (process.env.RPNMORE_COMMERCE_ENV === 'staging') {
+  app.use((_req, res, next) => {
+    res.set('X-Robots-Tag', 'noindex, nofollow');
+    next();
+  });
+}
 
 /* ─── Security Headers (Helmet) ─── */
 app.use(helmet({
@@ -50,13 +58,29 @@ app.use(helmet({
 const allowedOrigins = IS_PROD
   ? [process.env.APP_URL].filter(Boolean)
   : ['http://localhost:5173', 'http://localhost:3000'];
-app.use(cors({
-  origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
-    callback(new Error('Not allowed by CORS'));
-  },
-  credentials: true,
-}));
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin) {
+    let sameOrigin = false;
+    try {
+      sameOrigin = new URL(origin).host === req.headers.host;
+    } catch (_err) {
+      sameOrigin = false;
+    }
+    if (sameOrigin || allowedOrigins.includes(origin)) {
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Access-Control-Allow-Credentials', 'true');
+      if (req.method === 'OPTIONS') {
+        res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+        return res.sendStatus(204);
+      }
+      return next();
+    }
+  }
+  next();
+});
 
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
@@ -119,7 +143,7 @@ app.use(
     name: 'rpnmore.sid',
     cookie: {
       httpOnly: true,
-      secure: IS_PROD,
+      secure: IS_PROD && process.env.SECURE_COOKIES !== 'false',
       sameSite: 'strict',
       maxAge: 1000 * 60 * 60 * 24, // 24 hours
     },
@@ -149,6 +173,7 @@ app.use('/uploads', express.static(uploadsDir));
 
 // Leads API
 app.use('/api/leads', leadsRouter);
+app.use('/api/commerce', commerceRouter);
 
 // Telegram bot webhook
 app.use('/api/telegram', telegramRouter);
@@ -157,8 +182,7 @@ app.use('/api/telegram', telegramRouter);
 app.get('/api/hero-images/:page', async (req, res) => {
   try {
     const item = await prisma.heroImage.findUnique({ where: { page: req.params.page } });
-    if (!item) return res.status(404).json({ error: 'Not found' });
-    res.json(item);
+    res.json(item || null);
   } catch (err) {
     console.error('[HeroImages] Error:', err.message);
     res.status(500).json({ error: 'Internal server error' });
@@ -176,6 +200,9 @@ app.get('/api/health', async (_req, res) => {
   }
 });
 
+app.use('/api/publisher', blogPublisherRouter);
+app.get('/api/blog/posts', listPublishedBlogPosts);
+
 // CMS API — GET is public (frontend reads), POST/PUT/DELETE require admin auth
 app.use('/api/cms', (req, res, next) => {
   if (req.method === 'GET') return next();
@@ -190,7 +217,7 @@ app.use('/admin', (req, res, next) => {
   // Strip leading slash for easier matching
   const rel = req.path.replace(/^\//, '');
   // login.html, dashboard.css, dashboard.js, favicons, etc. are public
-  const isPublic = rel === 'login.html' || rel.startsWith('dashboard') || rel === '';
+  const isPublic = rel === 'login.html' || rel === 'login.js' || rel.startsWith('dashboard');
   if (isPublic) return next();
   return requireAuthPage(req, res, next);
 }, express.static(adminPath));

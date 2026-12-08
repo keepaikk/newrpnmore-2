@@ -1,7 +1,18 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
+import { readFileSync } from 'node:fs';
+import { renderCatalog } from './homepage-content.js';
 
 export default defineConfig({
+  plugins: [
+    { name: 'service-catalog', transformIndexHtml: renderCatalog },
+    {
+      name: 'shared-footer',
+      transformIndexHtml(html) {
+        return html.replace('  <!-- SITE_FOOTER -->', () => readFileSync(resolve(__dirname, 'site-footer.html'), 'utf8').trimEnd());
+      },
+    },
+  ],
   server: {
     host: '0.0.0.0',
     port: 5173,
