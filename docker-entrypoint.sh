@@ -21,8 +21,11 @@ done
 if [ "$DB_READY" = "1" ]; then
   echo "=== Running database migrations ==="
   ./node_modules/.bin/prisma migrate deploy --schema=prisma/schema.prisma || echo "WARNING: migrations failed, continuing anyway"
+
+  echo "=== Seeding default data ==="
+  node scripts/seed.js || echo "WARNING: seed failed, continuing anyway"
 else
-  echo "WARNING: Database not reachable after 60s, skipping migrations"
+  echo "WARNING: Database not reachable after 60s, skipping migrations and seed"
 fi
 
 cd /app
