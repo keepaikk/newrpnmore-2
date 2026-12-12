@@ -37,7 +37,7 @@ function initTabs() {
 
 // Logout
 document.getElementById('logout-btn')?.addEventListener('click', async () => {
-  await fetch('/api/auth/logout', { method: 'POST' });
+  await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
   window.location.href = '/admin/login.html';
 });
 
@@ -62,7 +62,7 @@ async function loadLeads() {
     const types = filter === 'all' ? ['contact', 'car', 'property', 'ai'] : [filter];
     let rows = [];
     for (const t of types) {
-      const res = await fetch(`/api/leads/${t}`);
+      const res = await fetch(`/api/leads/${t}`, { credentials: 'include' });
       const data = await res.json();
       if (Array.isArray(data)) {
         data.forEach(item => rows.push({ ...item, _type: t }));
@@ -106,8 +106,8 @@ async function loadTable(type, fields) {
   if (!container) return;
   container.innerHTML = '<p>Loading...</p>';
   try {
-    const res = await fetch(`/api/cms/${type}`);
-    if (!res.ok) throw new Error('Unauthorized or error');
+    const res = await fetch(`/api/cms/${type}`, { credentials: 'include' });
+    if (!res.ok) throw new Error(`Unauthorized or error (${res.status})`);
     const items = await res.json();
     if (!items.length) {
       container.innerHTML = '<p>No items found.</p>';
@@ -286,8 +286,8 @@ async function handleImageUpload(input) {
   const formData = new FormData();
   formData.append('file', file);
   try {
-    const res = await fetch('/api/upload', { method: 'POST', body: formData });
-    if (!res.ok) throw new Error('Upload failed');
+    const res = await fetch('/api/upload', { method: 'POST', body: formData, credentials: 'include' });
+    if (!res.ok) throw new Error(`Upload failed (${res.status})`);
     const data = await res.json();
     urlInput.value = data.url;
     preview.src = data.url; // switch to server URL
@@ -308,8 +308,8 @@ async function handlePdfUpload(input) {
   const formData = new FormData();
   formData.append('file', file);
   try {
-    const res = await fetch('/api/upload-pdf', { method: 'POST', body: formData });
-    if (!res.ok) throw new Error('Upload failed');
+    const res = await fetch('/api/upload-pdf', { method: 'POST', body: formData, credentials: 'include' });
+    if (!res.ok) throw new Error(`Upload failed (${res.status})`);
     const data = await res.json();
     urlInput.value = data.url;
     link.href = data.url;
@@ -338,9 +338,14 @@ async function handleFormSubmit(e) {
     const res = await fetch(url, {
       method,
       headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
       body: JSON.stringify(payload),
     });
-    if (!res.ok) throw new Error('Save failed');
+    if (!res.ok) {
+      let msg = `Save failed (${res.status})`;
+      try { const body = await res.json(); if (body.error) msg += ': ' + body.error; } catch (_) {}
+      throw new Error(msg);
+    }
     closeModal();
     loadTabData(currentTab);
   } catch (err) {
@@ -350,8 +355,8 @@ async function handleFormSubmit(e) {
 
 async function editItem(type, id) {
   try {
-    const res = await fetch(`/api/cms/${type}/${id}`);
-    if (!res.ok) throw new Error('Not found');
+    const res = await fetch(`/api/cms/${type}/${id}`, { credentials: 'include' });
+    if (!res.ok) throw new Error(`Not found (${res.status})`);
     const item = await res.json();
     openModal(type.replace(/s$/, '').replace(/-listings$/, '-listing'), id);
     // Populate form after modal opens
@@ -386,8 +391,8 @@ async function editItem(type, id) {
 async function deleteItem(type, id) {
   if (!confirm('Are you sure you want to delete this item?')) return;
   try {
-    const res = await fetch(`/api/cms/${type}/${id}`, { method: 'DELETE' });
-    if (!res.ok) throw new Error('Delete failed');
+    const res = await fetch(`/api/cms/${type}/${id}`, { method: 'DELETE', credentials: 'include' });
+    if (!res.ok) throw new Error(`Delete failed (${res.status})`);
     loadTabData(currentTab);
   } catch (err) {
     alert(err.message);
