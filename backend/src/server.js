@@ -306,13 +306,16 @@ if (fs.existsSync(distPath)) {
   });
 }
 
-/* ─── Global Error Handler — never leak stack traces or DB errors ─── */
+/* ─── Global Error Handler — log full details, return message to client for debugging ─── */
 app.use((err, _req, res, _next) => {
-  console.error('[Error]', err.message);
+  console.error('[Error]', err.message, err.stack ? err.stack.split('\n').slice(0, 3).join(' | ') : '');
   if (err.message?.includes('CORS')) {
     return res.status(403).json({ error: 'Forbidden' });
   }
-  res.status(500).json({ error: 'Internal server error' });
+  // Return actual error message so admin dashboard can show useful feedback
+  const status = err.statusCode || err.status || 500;
+  const message = err.message || 'Internal server error';
+  res.status(status).json({ error: message });
 });
 
 app.listen(PORT, '0.0.0.0', async () => {

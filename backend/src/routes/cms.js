@@ -9,6 +9,19 @@ function asyncHandler(fn) {
   };
 }
 
+/* ─── Debug wrapper for write operations ─── */
+function debugAsync(label, fn) {
+  return async (req, res, next) => {
+    try {
+      await fn(req, res, next);
+    } catch (err) {
+      console.error(`[CMS ${label}] ERROR:`, err.message);
+      console.error(`[CMS ${label}] BODY:`, JSON.stringify(req.body).slice(0, 500));
+      throw err;
+    }
+  };
+}
+
 /* ─── Sanitize incoming CMS payloads ─── */
 function sanitizePayload(body, allowedFields) {
   const out = {};
@@ -57,20 +70,20 @@ router.get('/blog-posts/:id', asyncHandler(async (req, res) => {
   res.json(post);
 }));
 
-router.post('/blog-posts', asyncHandler(async (req, res) => {
+router.post('/blog-posts', asyncHandler(debugAsync('POST blog-posts', async (req, res) => {
   const post = await prisma.blogPost.create({ data: sanitizePayload(req.body, BLOG_FIELDS) });
   res.json(post);
-}));
+})));
 
-router.put('/blog-posts/:id', asyncHandler(async (req, res) => {
+router.put('/blog-posts/:id', asyncHandler(debugAsync('PUT blog-posts', async (req, res) => {
   const post = await prisma.blogPost.update({ where: { id: req.params.id }, data: sanitizePayload(req.body, BLOG_FIELDS) });
   res.json(post);
-}));
+})));
 
-router.delete('/blog-posts/:id', asyncHandler(async (req, res) => {
+router.delete('/blog-posts/:id', asyncHandler(debugAsync('DELETE blog-posts', async (req, res) => {
   await prisma.blogPost.delete({ where: { id: req.params.id } });
   res.json({ success: true });
-}));
+}))));
 
 // Car Listings
 router.get('/car-listings', asyncHandler(async (_req, res) => {
@@ -84,20 +97,20 @@ router.get('/car-listings/:id', asyncHandler(async (req, res) => {
   res.json(item);
 }));
 
-router.post('/car-listings', asyncHandler(async (req, res) => {
+router.post('/car-listings', asyncHandler(debugAsync('POST car-listings', async (req, res) => {
   const item = await prisma.carListing.create({ data: sanitizePayload(req.body, CAR_FIELDS) });
   res.json(item);
-}));
+})));
 
-router.put('/car-listings/:id', asyncHandler(async (req, res) => {
+router.put('/car-listings/:id', asyncHandler(debugAsync('PUT car-listings', async (req, res) => {
   const item = await prisma.carListing.update({ where: { id: req.params.id }, data: sanitizePayload(req.body, CAR_FIELDS) });
   res.json(item);
-}));
+})));
 
-router.delete('/car-listings/:id', asyncHandler(async (req, res) => {
+router.delete('/car-listings/:id', asyncHandler(debugAsync('DELETE car-listings', async (req, res) => {
   await prisma.carListing.delete({ where: { id: req.params.id } });
   res.json({ success: true });
-}));
+})));
 
 // Property Listings
 router.get('/property-listings', asyncHandler(async (_req, res) => {
@@ -111,20 +124,20 @@ router.get('/property-listings/:id', asyncHandler(async (req, res) => {
   res.json(item);
 }));
 
-router.post('/property-listings', asyncHandler(async (req, res) => {
+router.post('/property-listings', asyncHandler(debugAsync('POST property-listings', async (req, res) => {
   const item = await prisma.propertyListing.create({ data: sanitizePayload(req.body, PROP_FIELDS) });
   res.json(item);
-}));
+})));
 
-router.put('/property-listings/:id', asyncHandler(async (req, res) => {
+router.put('/property-listings/:id', asyncHandler(debugAsync('PUT property-listings', async (req, res) => {
   const item = await prisma.propertyListing.update({ where: { id: req.params.id }, data: sanitizePayload(req.body, PROP_FIELDS) });
   res.json(item);
-}));
+})));
 
-router.delete('/property-listings/:id', asyncHandler(async (req, res) => {
+router.delete('/property-listings/:id', asyncHandler(debugAsync('DELETE property-listings', async (req, res) => {
   await prisma.propertyListing.delete({ where: { id: req.params.id } });
   res.json({ success: true });
-}));
+})));
 
 // Testimonials
 router.get('/testimonials', asyncHandler(async (_req, res) => {
@@ -138,20 +151,20 @@ router.get('/testimonials/:id', asyncHandler(async (req, res) => {
   res.json(item);
 }));
 
-router.post('/testimonials', asyncHandler(async (req, res) => {
+router.post('/testimonials', asyncHandler(debugAsync('POST testimonials', async (req, res) => {
   const item = await prisma.testimonial.create({ data: sanitizePayload(req.body, TEST_FIELDS) });
   res.json(item);
-}));
+})));
 
-router.put('/testimonials/:id', asyncHandler(async (req, res) => {
+router.put('/testimonials/:id', asyncHandler(debugAsync('PUT testimonials', async (req, res) => {
   const item = await prisma.testimonial.update({ where: { id: req.params.id }, data: sanitizePayload(req.body, TEST_FIELDS) });
   res.json(item);
-}));
+})));
 
-router.delete('/testimonials/:id', asyncHandler(async (req, res) => {
+router.delete('/testimonials/:id', asyncHandler(debugAsync('DELETE testimonials', async (req, res) => {
   await prisma.testimonial.delete({ where: { id: req.params.id } });
   res.json({ success: true });
-}));
+})));
 
 // Hero Images
 router.get('/hero-images', asyncHandler(async (_req, res) => {
@@ -165,7 +178,7 @@ router.get('/hero-images/:id', asyncHandler(async (req, res) => {
   res.json(item);
 }));
 
-router.post('/hero-images', asyncHandler(async (req, res) => {
+router.post('/hero-images', asyncHandler(debugAsync('POST hero-images', async (req, res) => {
   const { page, ...rest } = sanitizePayload(req.body, HERO_FIELDS);
   const item = await prisma.heroImage.upsert({
     where: { page },
@@ -173,17 +186,17 @@ router.post('/hero-images', asyncHandler(async (req, res) => {
     create: sanitizePayload(req.body, HERO_FIELDS),
   });
   res.json(item);
-}));
+})));
 
-router.put('/hero-images/:id', asyncHandler(async (req, res) => {
+router.put('/hero-images/:id', asyncHandler(debugAsync('PUT hero-images', async (req, res) => {
   const item = await prisma.heroImage.update({ where: { id: req.params.id }, data: sanitizePayload(req.body, HERO_FIELDS) });
   res.json(item);
-}));
+})));
 
-router.delete('/hero-images/:id', asyncHandler(async (req, res) => {
+router.delete('/hero-images/:id', asyncHandler(debugAsync('DELETE hero-images', async (req, res) => {
   await prisma.heroImage.delete({ where: { id: req.params.id } });
   res.json({ success: true });
-}));
+}))));
 
 // Books
 router.get('/books', asyncHandler(async (_req, res) => {
@@ -197,19 +210,19 @@ router.get('/books/:id', asyncHandler(async (req, res) => {
   res.json(item);
 }));
 
-router.post('/books', asyncHandler(async (req, res) => {
+router.post('/books', asyncHandler(debugAsync('POST books', async (req, res) => {
   const item = await prisma.book.create({ data: sanitizePayload(req.body, BOOK_FIELDS) });
   res.json(item);
-}));
+})));
 
-router.put('/books/:id', asyncHandler(async (req, res) => {
+router.put('/books/:id', asyncHandler(debugAsync('PUT books', async (req, res) => {
   const item = await prisma.book.update({ where: { id: req.params.id }, data: sanitizePayload(req.body, BOOK_FIELDS) });
   res.json(item);
-}));
+})));
 
-router.delete('/books/:id', asyncHandler(async (req, res) => {
+router.delete('/books/:id', asyncHandler(debugAsync('DELETE books', async (req, res) => {
   await prisma.book.delete({ where: { id: req.params.id } });
   res.json({ success: true });
-}));
+}))));
 
 export default router;
