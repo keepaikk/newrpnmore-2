@@ -1,4 +1,5 @@
-// Admin Dashboard JS
+// Admin Dashboard JS — v2 (credentials fix + error logging)
+console.log('[Admin] Dashboard v2 loaded — credentials enabled for all fetch calls');
 
 const API_BASE = '';
 
@@ -11,6 +12,17 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#039;');
+}
+
+function showError(msg) {
+  console.error('[Admin Error]', msg);
+  const banner = document.getElementById('error-banner');
+  if (banner) {
+    banner.textContent = 'Error: ' + msg;
+    banner.style.display = 'block';
+    setTimeout(() => { banner.style.display = 'none'; }, 8000);
+  }
+  alert(msg);
 }
 
 let currentTab = 'leads';
@@ -62,7 +74,9 @@ async function loadLeads() {
     const types = filter === 'all' ? ['contact', 'car', 'property', 'ai'] : [filter];
     let rows = [];
     for (const t of types) {
+      console.log(`[Admin] Fetching leads: /api/leads/${t}`);
       const res = await fetch(`/api/leads/${t}`, { credentials: 'include' });
+      console.log(`[Admin] Leads ${t} response:`, res.status);
       const data = await res.json();
       if (Array.isArray(data)) {
         data.forEach(item => rows.push({ ...item, _type: t }));
@@ -95,7 +109,8 @@ async function loadLeads() {
       loadLeads();
     });
   } catch (err) {
-    container.innerHTML = `<p class="error-message">Error loading leads: ${err.message}</p>`;
+    showError(`Error loading leads: ${err.message}`);
+    container.innerHTML = `<p class="error-message">Error loading leads: ${escapeHtml(err.message)}</p>`;
   }
 }
 
@@ -106,7 +121,9 @@ async function loadTable(type, fields) {
   if (!container) return;
   container.innerHTML = '<p>Loading...</p>';
   try {
+    console.log(`[Admin] Fetching CMS: /api/cms/${type}`);
     const res = await fetch(`/api/cms/${type}`, { credentials: 'include' });
+    console.log(`[Admin] CMS ${type} response:`, res.status);
     if (!res.ok) throw new Error(`Unauthorized or error (${res.status})`);
     const items = await res.json();
     if (!items.length) {
@@ -124,7 +141,8 @@ async function loadTable(type, fields) {
       loadTabData(type);
     });
   } catch (err) {
-    container.innerHTML = `<p class="error-message">Error loading ${type}: ${err.message}</p>`;
+    showError(`Error loading ${type}: ${err.message}`);
+    container.innerHTML = `<p class="error-message">Error loading ${escapeHtml(type)}: ${escapeHtml(err.message)}</p>`;
   }
 }
 
@@ -292,7 +310,7 @@ async function handleImageUpload(input) {
     urlInput.value = data.url;
     preview.src = data.url; // switch to server URL
   } catch (err) {
-    alert('Image upload failed: ' + err.message);
+    showError('Image upload failed: ' + err.message);
     preview.style.display = 'none';
   }
 }
@@ -316,7 +334,7 @@ async function handlePdfUpload(input) {
     link.style.display = 'inline-block';
     link.textContent = 'PDF uploaded — ' + file.name;
   } catch (err) {
-    alert('PDF upload failed: ' + err.message);
+    showError('PDF upload failed: ' + err.message);
     if (link) link.style.display = 'none';
   }
 }
@@ -335,12 +353,14 @@ async function handleFormSubmit(e) {
   const method = editingId ? 'PUT' : 'POST';
 
   try {
+    console.log('[Admin] Saving to:', url, 'method:', method, 'payload:', payload);
     const res = await fetch(url, {
       method,
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
       body: JSON.stringify(payload),
     });
+    console.log('[Admin] Save response:', res.status);
     if (!res.ok) {
       let msg = `Save failed (${res.status})`;
       try { const body = await res.json(); if (body.error) msg += ': ' + body.error; } catch (_) {}
@@ -349,13 +369,15 @@ async function handleFormSubmit(e) {
     closeModal();
     loadTabData(currentTab);
   } catch (err) {
-    alert(err.message);
+    showError(err.message);
   }
 }
 
 async function editItem(type, id) {
   try {
+    console.log('[Admin] Editing:', type, id);
     const res = await fetch(`/api/cms/${type}/${id}`, { credentials: 'include' });
+    console.log('[Admin] Edit fetch response:', res.status);
     if (!res.ok) throw new Error(`Not found (${res.status})`);
     const item = await res.json();
     openModal(type.replace(/s$/, '').replace(/-listings$/, '-listing'), id);
@@ -384,18 +406,20 @@ async function editItem(type, id) {
       });
     }, 50);
   } catch (err) {
-    alert(err.message);
+    showError(err.message);
   }
 }
 
 async function deleteItem(type, id) {
   if (!confirm('Are you sure you want to delete this item?')) return;
   try {
+    console.log('[Admin] Deleting:', type, id);
     const res = await fetch(`/api/cms/${type}/${id}`, { method: 'DELETE', credentials: 'include' });
+    console.log('[Admin] Delete response:', res.status);
     if (!res.ok) throw new Error(`Delete failed (${res.status})`);
     loadTabData(currentTab);
   } catch (err) {
-    alert(err.message);
+    showError(err.message);
   }
 }
 

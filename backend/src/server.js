@@ -220,7 +220,16 @@ app.use('/admin', (req, res, next) => {
   const isPublic = rel === 'login.html' || rel === 'login.js' || rel.startsWith('dashboard');
   if (isPublic) return next();
   return requireAuthPage(req, res, next);
-}, express.static(adminPath));
+}, express.static(adminPath, {
+  // Prevent aggressive caching of admin assets during deploys
+  setHeaders: (res, filePath) => {
+    if (filePath.endsWith('.js') || filePath.endsWith('.css') || filePath.endsWith('.html')) {
+      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+      res.setHeader('Pragma', 'no-cache');
+      res.setHeader('Expires', '0');
+    }
+  },
+}));
 
 // /admin (no trailing slash) redirects to dashboard (requires auth)
 app.get('/admin', requireAuthPage, (req, res) => {
