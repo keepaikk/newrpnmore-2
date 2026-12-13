@@ -233,6 +233,9 @@ app.use('/admin', (req, res, next) => {
 
 // /admin (no trailing slash) redirects to dashboard (requires auth)
 app.get('/admin', requireAuthPage, (req, res) => {
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('Expires', '0');
   res.sendFile(path.join(adminPath, 'index.html'));
 });
 
