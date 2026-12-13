@@ -27,15 +27,16 @@ function sanitizePayload(body, allowedFields) {
   const out = {};
   for (const key of allowedFields) {
     if (body[key] !== undefined) {
-      if (typeof body[key] === 'string') {
-        out[key] = body[key].trim().substring(0, 5000);
-      } else if (typeof body[key] === 'boolean') {
-        out[key] = body[key];
-      } else if (typeof body[key] === 'number') {
-        out[key] = body[key];
-      } else {
-        out[key] = body[key];
+      let val = body[key];
+      if (typeof val === 'string') {
+        val = val.trim().substring(0, 5000);
+        // Convert string booleans from <select> fields
+        if (val === 'true') val = true;
+        else if (val === 'false') val = false;
+        // Convert rating to integer
+        else if (key === 'rating' && /^\d+$/.test(val)) val = parseInt(val, 10);
       }
+      out[key] = val;
     }
   }
   return out;
