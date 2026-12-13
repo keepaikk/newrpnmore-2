@@ -1,5 +1,5 @@
-// Admin Dashboard JS — v2 (credentials fix + error logging)
-console.log('[Admin] Dashboard v2 loaded — credentials enabled for all fetch calls');
+// Admin Dashboard JS — v3 (no inline handlers, event delegation)
+console.log('[Admin] Dashboard v3 loaded — event delegation mode');
 
 const API_BASE = '';
 
@@ -51,6 +51,56 @@ function initTabs() {
 document.getElementById('logout-btn')?.addEventListener('click', async () => {
   await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
   window.location.href = '/admin/login.html';
+});
+
+// Attach Add button listeners
+document.querySelectorAll('.add-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const type = btn.dataset.type;
+    console.log('[Admin] Add button clicked:', type);
+    openModal(type);
+  });
+});
+
+// Modal close button
+document.getElementById('modal-close')?.addEventListener('click', closeModal);
+
+// Event delegation for dynamically generated Edit/Delete buttons
+// and file upload inputs in tables and modals
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+
+  if (btn.classList.contains('edit-btn')) {
+    const type = btn.dataset.type;
+    const id = btn.dataset.id;
+    console.log('[Admin] Edit button clicked:', type, id);
+    editItem(type, id);
+  }
+
+  if (btn.classList.contains('delete-btn')) {
+    const type = btn.dataset.type;
+    const id = btn.dataset.id;
+    console.log('[Admin] Delete button clicked:', type, id);
+    deleteItem(type, id);
+  }
+
+  if (btn.classList.contains('modal-cancel')) {
+    closeModal();
+  }
+});
+
+// Event delegation for file uploads (onchange is also blocked by CSP)
+document.addEventListener('change', (e) => {
+  const input = e.target.closest('input[type="file"]');
+  if (!input) return;
+
+  if (input.dataset.upload === 'image') {
+    handleImageUpload(input);
+  }
+  if (input.dataset.upload === 'pdf') {
+    handlePdfUpload(input);
+  }
 });
 
 // Load data per tab
@@ -134,7 +184,7 @@ async function loadTable(type, fields) {
     const page = Math.min(Math.max(pageState[type] || 1, 1), totalPages);
     const start = (page - 1) * PAGE_SIZE;
     const pageItems = items.slice(start, start + PAGE_SIZE);
-    const html = `<table><thead><tr>${fields.map(f => `<th>${escapeHtml(formatHeader(f))}</th>`).join('')}<th>Actions</th></tr></thead><tbody>${pageItems.map(item => `<tr>${fields.map(f => `<td>${formatCell(item, f)}</td>`).join('')}<td class="actions"><button class="btn btn-secondary" onclick="editItem('${escapeHtml(type)}', '${escapeHtml(item.id)}')">Edit</button><button class="btn btn-danger" onclick="deleteItem('${escapeHtml(type)}', '${escapeHtml(item.id)}')">Delete</button></td></tr>`).join('')}</tbody></table>`;
+    const html = `<table><thead><tr>${fields.map(f => `<th>${escapeHtml(formatHeader(f))}</th>`).join('')}<th>Actions</th></tr></thead><tbody>${pageItems.map(item => `<tr>${fields.map(f => `<td>${formatCell(item, f)}</td>`).join('')}<td class="actions"><button class="btn btn-secondary edit-btn" data-type="${escapeHtml(type)}" data-id="${escapeHtml(item.id)}">Edit</button><button class="btn btn-danger delete-btn" data-type="${escapeHtml(type)}" data-id="${escapeHtml(item.id)}">Delete</button></td></tr>`).join('')}</tbody></table>`;
     container.innerHTML = html;
     renderPagination(containerId, page, totalPages, (newPage) => {
       pageState[type] = newPage;
@@ -271,7 +321,7 @@ function buildFormFields(type, id) {
       return `<div class="form-group">
         <label>${safeLabel}</label>
         <input type="text" name="${safeName}" ${f.required ? 'required' : ''}>
-        <input type="file" accept="image/*" onchange="handleImageUpload(this)" style="margin-top:6px">
+        <input type="file" accept="image/*" data-upload="image" style="margin-top:6px">
         <img class="image-preview" style="display:none;margin-top:8px;max-width:200px;max-height:120px;border-radius:4px">
       </div>`;
     }
@@ -279,14 +329,14 @@ function buildFormFields(type, id) {
       return `<div class="form-group">
         <label>${safeLabel}</label>
         <input type="text" name="${safeName}" ${f.required ? 'required' : ''}>
-        <input type="file" accept=".pdf,application/pdf" onchange="handlePdfUpload(this)" style="margin-top:6px">
+        <input type="file" accept=".pdf,application/pdf" data-upload="pdf" style="margin-top:6px">
         <a class="pdf-link" style="display:none;margin-top:8px;color:var(--accent)" target="_blank">View PDF</a>
       </div>`;
     }
     if (f.type === 'textarea') return `<div class="form-group"><label>${safeLabel}</label><textarea name="${safeName}"></textarea></div>`;
     if (f.type === 'select') return `<div class="form-group"><label>${safeLabel}</label><select name="${safeName}">${f.options.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('')}</select></div>`;
     return `<div class="form-group"><label>${safeLabel}</label><input type="${escapeHtml(f.type)}" name="${safeName}" ${f.required ? 'required' : ''}></div>`;
-  }).join('') + '<div class="modal-actions"><button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>';
+  }).join('') + '<div class="modal-actions"><button type="button" class="btn btn-secondary modal-cancel">Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>';
 }
 
 async function handleImageUpload(input) {

@@ -41,7 +41,7 @@
     <section id="tab-blog-posts" class="tab-panel">
       <div class="section-header">
         <h2>Blog Posts</h2>
-        <button class="btn btn-primary" onclick="openModal('blog-post')">Add Post</button>
+        <button class="btn btn-primary add-btn" data-type="blog-post">Add Post</button>
       </div>
       <div id="blog-posts-table-container"></div>
     </section>
@@ -50,7 +50,7 @@
     <section id="tab-car-listings" class="tab-panel">
       <div class="section-header">
         <h2>Car Listings</h2>
-        <button class="btn btn-primary" onclick="openModal('car-listing')">Add Listing</button>
+        <button class="btn btn-primary add-btn" data-type="car-listing">Add Listing</button>
       </div>
       <div id="car-listings-table-container"></div>
     </section>
@@ -59,7 +59,7 @@
     <section id="tab-property-listings" class="tab-panel">
       <div class="section-header">
         <h2>Property Listings</h2>
-        <button class="btn btn-primary" onclick="openModal('property-listing')">Add Listing</button>
+        <button class="btn btn-primary add-btn" data-type="property-listing">Add Listing</button>
       </div>
       <div id="property-listings-table-container"></div>
     </section>
@@ -68,7 +68,7 @@
     <section id="tab-testimonials" class="tab-panel">
       <div class="section-header">
         <h2>Work We Have Done</h2>
-        <button class="btn btn-primary" onclick="openModal('testimonial')">Add Work Item</button>
+        <button class="btn btn-primary add-btn" data-type="testimonial">Add Work Item</button>
       </div>
       <div id="testimonials-table-container"></div>
     </section>
@@ -77,7 +77,7 @@
     <section id="tab-hero-images" class="tab-panel">
       <div class="section-header">
         <h2>Hero Images</h2>
-        <button class="btn btn-primary" onclick="openModal('hero-image')">Add Hero Image</button>
+        <button class="btn btn-primary add-btn" data-type="hero-image">Add Hero Image</button>
       </div>
       <div id="hero-images-table-container"></div>
     </section>
@@ -86,59 +86,11 @@
     <section id="tab-books" class="tab-panel">
       <div class="section-header">
         <h2>Books</h2>
-        <button class="btn btn-primary" onclick="openModal('book')">Add Book</button>
+        <button class="btn btn-primary add-btn" data-type="book">Add Book</button>
       </div>
       <div id="books-table-container"></div>
     </section>
   </main>
-
-  <!-- API Status Bar (visible, no devtools needed) -->
-  <div id="api-status" style="background:#0f172a;color:#94a3b8;padding:0.5rem 1rem;font-size:0.85rem;border-bottom:1px solid #1e293b;display:flex;gap:1.5rem;align-items:center;">
-    <span>Admin v2.1</span>
-    <span id="api-status-text">Checking API...</span>
-    <button onclick="testApiSave()" style="background:#1e293b;color:#e2e8f0;border:none;padding:0.25rem 0.75rem;border-radius:4px;cursor:pointer;font-size:0.8rem;">Test Save API</button>
-  </div>
-  <script>
-    async function testApiSave() {
-      const status = document.getElementById('api-status-text');
-      status.textContent = 'Testing POST /api/cms/car-listings ...';
-      try {
-        const res = await fetch('/api/cms/car-listings', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
-          body: JSON.stringify({
-            title: 'TEST — will be deleted',
-            engine: 'test',
-            mileage: 'test',
-            specs: 'test',
-            price: 'test',
-            shipping: 'test'
-          })
-        });
-        const body = await res.json().catch(() => ({}));
-        if (res.ok) {
-          status.innerHTML = '<span style="color:#4ade80;">✓ Save API works! Status: ' + res.status + ' ID: ' + body.id?.slice(0,8) + '</span>';
-          // Clean up test item
-          fetch('/api/cms/car-listings/' + body.id, { method: 'DELETE', credentials: 'include' });
-        } else {
-          status.innerHTML = '<span style="color:#f87171;">✗ Save API failed: ' + res.status + ' — ' + (body.error || 'Unknown error') + '</span>';
-        }
-      } catch (e) {
-        status.innerHTML = '<span style="color:#f87171;">✗ Network error: ' + e.message + '</span>';
-      }
-    }
-    // Auto-test on load
-    (async () => {
-      try {
-        const res = await fetch('/api/cms/car-listings', { credentials: 'include' });
-        const data = await res.json();
-        document.getElementById('api-status-text').innerHTML = 'GET API: <span style="color:#4ade80;">' + data.length + ' car listings loaded</span> — Click "Test Save API" to verify write access';
-      } catch (e) {
-        document.getElementById('api-status-text').innerHTML = '<span style="color:#f87171;">GET API failed: ' + e.message + '</span>';
-      }
-    })();
-  </script>
 
   <!-- Error Banner -->
   <div id="error-banner" style="display:none;position:fixed;top:0;left:0;right:0;background:#ef4444;color:white;padding:1rem;z-index:9999;text-align:center;font-weight:600;"></div>
@@ -146,12 +98,12 @@
   <!-- Modal -->
   <div id="modal" class="modal">
     <div class="modal-content">
-      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <span class="close-btn" id="modal-close">&times;</span>
       <h2 id="modal-title">Create</h2>
       <form id="modal-form"></form>
     </div>
   </div>
 
-  <script src="/admin/dashboard.js?v=3"></script>
+  <script src="/admin/dashboard.js?v=4"></script>
 </body>
 </html>
