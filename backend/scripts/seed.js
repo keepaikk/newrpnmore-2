@@ -230,24 +230,52 @@ async function seed() {
   }
 
   /* ─── Site Assets ─── */
-  const assetCount = await prisma.siteAsset.count();
-  if (assetCount === 0) {
-    await prisma.siteAsset.createMany({
-      data: [
-        {
-          key: 'eunice-photo',
-          title: 'Eunice DENE — Professional Photo',
-          imageUrl: '/luxury_real_estate.png',
-          altText: 'Professional photo of Eunice DENE',
-          caption: 'Dubai Property Consultant',
-          active: true,
-        },
-      ],
-      skipDuplicates: true,
-    });
-    console.log('[Seed] Site assets seeded.');
+  const defaultAssets = [
+    {
+      key: 'eunice-photo',
+      title: 'Eunice DENE — Professional Photo',
+      imageUrl: '/luxury_real_estate.png',
+      altText: 'Professional photo of Eunice DENE',
+      caption: 'Dubai Property Consultant',
+      active: true,
+    },
+    {
+      key: 'portfolio-biskaken',
+      title: 'Biskaken Auto — Portfolio',
+      imageUrl: '/luxury_car_export.webp',
+      altText: 'Biskaken Auto website preview',
+      caption: 'Automotive sales and export platform',
+      active: true,
+    },
+    {
+      key: 'portfolio-criticaleye',
+      title: 'Critical Eye Blog — Portfolio',
+      imageUrl: '/hero_wealth_bridge.webp',
+      altText: 'Critical Eye Blog preview',
+      caption: 'Modern content publishing platform',
+      active: true,
+    },
+    {
+      key: 'portfolio-orbit',
+      title: 'Orbit by Johnson Zoglo — Portfolio',
+      imageUrl: '/luxury_real_estate.webp',
+      altText: 'Orbit by Johnson Zoglo preview',
+      caption: 'Personal brand and business presence',
+      active: true,
+    },
+  ];
+  let assetsAdded = 0;
+  for (const asset of defaultAssets) {
+    const existing = await prisma.siteAsset.findUnique({ where: { key: asset.key } });
+    if (!existing) {
+      await prisma.siteAsset.create({ data: asset });
+      assetsAdded++;
+    }
+  }
+  if (assetsAdded > 0) {
+    console.log(`[Seed] ${assetsAdded} site assets seeded.`);
   } else {
-    console.log('[Seed] Site assets already present, skipping.');
+    console.log('[Seed] All site assets already present, skipping.');
   }
 
   console.log('[Seed] Done.');
