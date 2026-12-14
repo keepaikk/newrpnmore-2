@@ -503,7 +503,7 @@ function renderBlogPost(post, compact = false) {
       </div>
       <h2 style="font-size: 2.2rem; color: white;">${safeTitle}</h2>
       <p style="font-size: 1.1rem; color: var(--text-muted);">${escapeHtml(post.excerpt || '')}</p>
-      ${post.content ? `<div style="color: var(--text-muted); white-space: pre-wrap; overflow-wrap: anywhere;">${escapeHtml(post.content)}</div>` : ''}
+      ${post.content ? `<div class="blog-post-content">${post.content}</div>` : ''}
       <div style="margin-top: 1rem; display:flex; gap:1rem; flex-wrap:wrap;">
         <a href="https://www.facebook.com/Dobuygoods" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
           Follow on Facebook

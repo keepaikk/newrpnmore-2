@@ -2859,3 +2859,87 @@ article img {
   max-width: 540px;
   margin: 0 auto 2rem;
 }
+
+
+/* Blog Article Styles (no inline HTML tags) */
+.blog-article {
+  margin-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 3rem;
+}
+.blog-article-image {
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+.blog-article-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.blog-article h2 {
+  font-size: 2.2rem;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+.blog-article .lead {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+.blog-highlight {
+  margin: 1rem 0;
+  border-left: 3px solid var(--accent);
+  padding-left: 1.5rem;
+  color: var(--text-muted);
+}
+.blog-highlight h4 {
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+.blog-highlight p {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+.blog-actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.blog-meta .sep {
+  margin: 0 0.25rem;
+  color: var(--text-muted);
+}
+@media (max-width: 768px) {
+  .blog-article { padding: 1.5rem; }
+  .blog-article h2 { font-size: 1.6rem; }
+  .blog-article-image { height: 200px; }
+}
+
+/* Blog post content from CMS — render plain text or HTML gracefully */
+.blog-post-content {
+  color: var(--text-muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+.blog-post-content p {
+  margin-bottom: 1rem;
+}
+.blog-post-content strong,
+.blog-post-content h3,
+.blog-post-content h4 {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.blog-post-content h3,
+.blog-post-content h4 {
+  font-size: 1.1rem;
+  margin: 1.5rem 0 0.75rem;
+}

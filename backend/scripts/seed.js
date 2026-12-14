@@ -107,12 +107,17 @@ async function seed() {
           author: 'RPNMore Logistics Desk',
           date: 'May 18, 2026',
           excerpt: 'Preordering a vehicle from the UAE is one of the most cost-effective ways to acquire luxury SUVs and commercial trucks. However, without a vetted sourcing and inspection partner on the ground, international buyers face risks.',
-          content: `<p>Preordering a vehicle from the UAE is one of the most cost-effective ways to acquire luxury SUVs and commercial trucks. However, without a vetted sourcing and inspection partner on the ground, international buyers face risks.</p>
-<h3>Key Sourcing Safeguards</h3>
-<p><strong>1. Physical Diagnostics:</strong> Never rely on online listings alone. Ensure your agent checks chassis integrity, active electronics, and diagnostic error codes.</p>
-<p><strong>2. Port Logistics Clearance:</strong> Calculate terminal fees, local import duties, and container space configurations (RORO vs shared container) before wiring payment.</p>
-<p><strong>3. Document Handover:</strong> VCC (Vehicle Clearance Certificate) and export plates must be processed through Dubai Roads and Transport Authority (RTA) for clean legal shipping.</p>
-<p>RPNMore coordinates physical diagnostic checks on-site in Dubai showrooms and provides comprehensive reports via WhatsApp to prospective buyers.</p>`,
+          content: `Preordering a vehicle from the UAE is one of the most cost-effective ways to acquire luxury SUVs and commercial trucks. However, without a vetted sourcing and inspection partner on the ground, international buyers face risks.
+
+Key Sourcing Safeguards:
+
+1. Physical Diagnostics: Never rely on online listings alone. Ensure your agent checks chassis integrity, active electronics, and diagnostic error codes.
+
+2. Port Logistics Clearance: Calculate terminal fees, local import duties, and container space configurations (RORO vs shared container) before wiring payment.
+
+3. Document Handover: VCC (Vehicle Clearance Certificate) and export plates must be processed through Dubai Roads and Transport Authority (RTA) for clean legal shipping.
+
+RPNMore coordinates physical diagnostic checks on-site in Dubai showrooms and provides comprehensive reports via WhatsApp to prospective buyers.`,
           imageUrl: '/luxury_car_export.webp',
           published: true,
         },
@@ -123,28 +128,38 @@ async function seed() {
           author: 'RPNMore Treasury',
           date: 'April 29, 2026',
           excerpt: 'Cross-border bank transfers between Middle Eastern and African financial nodes often incur severe delays (up to 14 days) and high transaction fees. Stablecoins like USDT/USDC resolve this, but must be treated correctly within corporate accounting frameworks.',
-          content: `<p>Cross-border bank transfers between Middle Eastern and African financial nodes often incur severe delays (up to 14 days) and high transaction fees. Stablecoins like USDT/USDC resolve this, but must be treated correctly within corporate accounting frameworks.</p>
-<h3>Stablecoin Settlement Best Practices</h3>
-<p><strong>1. Payment Instrument Only:</strong> Treat stablecoins strictly as a liquid payment mechanism for specific invoices, not as speculative treasury holdings or investment schemes.</p>
-<p><strong>2. Double Invoicing:</strong> Generate standard fiat-denominated invoices alongside corresponding public wallet addresses, documenting exact exchange rates at the moment of clearance.</p>
-<p><strong>3. Anti-Money Laundering (AML):</strong> All wallet sources must undergo address tracking compliance checks to ensure transaction legitimacy and verify final beneficial ownership.</p>
-<p>RPNMore enables compliant, audited USDT payment routing for car and property orders, providing automated transactional receipts.</p>`,
+          content: `Cross-border bank transfers between Middle Eastern and African financial nodes often incur severe delays (up to 14 days) and high transaction fees. Stablecoins like USDT/USDC resolve this, but must be treated correctly within corporate accounting frameworks.
+
+Stablecoin Settlement Best Practices:
+
+1. Payment Instrument Only: Treat stablecoins strictly as a liquid payment mechanism for specific invoices, not as speculative treasury holdings or investment schemes.
+
+2. Double Invoicing: Generate standard fiat-denominated invoices alongside corresponding public wallet addresses, documenting exact exchange rates at the moment of clearance.
+
+3. Anti-Money Laundering (AML): All wallet sources must undergo address tracking compliance checks to ensure transaction legitimacy and verify final beneficial ownership.
+
+RPNMore enables compliant, audited USDT payment routing for car and property orders, providing automated transactional receipts.`,
           imageUrl: '/hero_wealth_bridge.webp',
           published: true,
         },
         {
           title: 'Avoid Cross-Border Commerce Scams: Dubai-Africa Sourcing Checks',
           slug: 'avoid-cross-border-scams-dubai-africa',
-          category: 'Scam',
+          category: 'Risk',
           author: 'Operations Risk Group',
           date: 'March 12, 2026',
           excerpt: 'High demand for vehicle exports and strategic real estate has led to an increase in online brokerage scams. Protecting your capital requires strict adherence to verification checklists.',
-          content: `<p>High demand for vehicle exports and strategic real estate has led to an increase in online brokerage scams. Protecting your capital requires strict adherence to verification checklists.</p>
-<h3>Common Red Flags</h3>
-<p><strong>1. Unverified Escrow Agents:</strong> Scammers frequently request funds through third-party escrow services that they control. Always verify licensing status with UAE regulators before routing payments.</p>
-<p><strong>2. High-Pressure Sales:</strong> Refuse deals that demand immediate wiring of deposits to "hold" a vehicle before inspection reports or live video walkthroughs have been delivered.</p>
-<p><strong>3. Below-Market Deals:</strong> Showroom listings priced significantly lower than average UAE wholesale valuation are almost always bait scams.</p>
-<p>At RPNMore, we combat fraud by offering transparent, documentable processes and live-stream video validations directly to clients.</p>`,
+          content: `High demand for vehicle exports and strategic real estate has led to an increase in online brokerage fraud. Protecting your capital requires strict adherence to verification checklists.
+
+Common Warning Signs:
+
+1. Unverified Escrow Agents: Fraudulent actors frequently request funds through third-party escrow services that they control. Always verify licensing status with UAE regulators before routing payments.
+
+2. High-Pressure Sales: Refuse deals that demand immediate wiring of deposits to "hold" a vehicle before inspection reports or live video walkthroughs have been delivered.
+
+3. Below-Market Pricing: Showroom listings priced significantly lower than average UAE wholesale valuation are almost always deceptive offers.
+
+At RPNMore, we maintain transparency by offering documentable processes and live-stream video validations directly to clients.`,
           imageUrl: '/luxury_real_estate.webp',
           published: true,
         },
