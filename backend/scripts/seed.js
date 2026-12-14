@@ -229,6 +229,27 @@ async function seed() {
     console.log('[Seed] Books already present, skipping.');
   }
 
+  /* ─── Site Assets ─── */
+  const assetCount = await prisma.siteAsset.count();
+  if (assetCount === 0) {
+    await prisma.siteAsset.createMany({
+      data: [
+        {
+          key: 'eunice-photo',
+          title: 'Eunice DENE — Professional Photo',
+          imageUrl: '/luxury_real_estate.png',
+          altText: 'Professional photo of Eunice DENE',
+          caption: 'Dubai Property Consultant',
+          active: true,
+        },
+      ],
+      skipDuplicates: true,
+    });
+    console.log('[Seed] Site assets seeded.');
+  } else {
+    console.log('[Seed] Site assets already present, skipping.');
+  }
+
   console.log('[Seed] Done.');
 }
 

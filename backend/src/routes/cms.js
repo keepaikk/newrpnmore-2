@@ -226,4 +226,33 @@ router.delete('/books/:id', asyncHandler(debugAsync('DELETE books', async (req, 
   res.json({ success: true });
 })));
 
+// Site Assets
+const ASSET_FIELDS = ['key','title','imageUrl','altText','caption','active'];
+
+router.get('/site-assets', asyncHandler(async (_req, res) => {
+  const items = await prisma.siteAsset.findMany({ orderBy: { createdAt: 'desc' } });
+  res.json(items);
+}));
+
+router.get('/site-assets/:id', asyncHandler(async (req, res) => {
+  const item = await prisma.siteAsset.findUnique({ where: { id: req.params.id } });
+  if (!item) return res.status(404).json({ error: 'Not found' });
+  res.json(item);
+}));
+
+router.post('/site-assets', asyncHandler(debugAsync('POST site-assets', async (req, res) => {
+  const item = await prisma.siteAsset.create({ data: sanitizePayload(req.body, ASSET_FIELDS) });
+  res.json(item);
+})));
+
+router.put('/site-assets/:id', asyncHandler(debugAsync('PUT site-assets', async (req, res) => {
+  const item = await prisma.siteAsset.update({ where: { id: req.params.id }, data: sanitizePayload(req.body, ASSET_FIELDS) });
+  res.json(item);
+})));
+
+router.delete('/site-assets/:id', asyncHandler(debugAsync('DELETE site-assets', async (req, res) => {
+  await prisma.siteAsset.delete({ where: { id: req.params.id } });
+  res.json({ success: true });
+})));
+
 export default router;

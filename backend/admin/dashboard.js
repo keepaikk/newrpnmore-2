@@ -29,7 +29,7 @@ let currentTab = 'leads';
 let editingId = null;
 let editingType = null;
 const PAGE_SIZE = 20;
-const pageState = { leads: 1, 'blog-posts': 1, 'car-listings': 1, 'property-listings': 1, testimonials: 1, 'hero-images': 1, books: 1 };
+const pageState = { leads: 1, 'blog-posts': 1, 'car-listings': 1, 'property-listings': 1, testimonials: 1, 'hero-images': 1, books: 1, 'site-assets': 1 };
 
 // Tab switching
 function initTabs() {
@@ -112,6 +112,7 @@ async function loadTabData(tab) {
   if (tab === 'testimonials') return loadTable('testimonials', ['name', 'role', 'rating', 'featured']);
   if (tab === 'hero-images') return loadTable('hero-images', ['page', 'imageUrl', 'altText', 'active']);
   if (tab === 'books') return loadTable('books', ['title', 'author', 'category', 'publishedYear', 'featured']);
+  if (tab === 'site-assets') return loadTable('site-assets', ['key', 'title', 'imageUrl', 'active']);
 }
 
 // Leads
@@ -310,6 +311,14 @@ function buildFormFields(type, id) {
       { name: 'category', label: 'Category', type: 'text' },
       { name: 'price', label: 'Price', type: 'text' },
       { name: 'featured', label: 'Featured', type: 'select', options: ['true', 'false'] },
+    ],
+    'site-asset': [
+      { name: 'key', label: 'Key (e.g. eunice-photo, founder-photo)', type: 'text', required: true },
+      { name: 'title', label: 'Title', type: 'text' },
+      { name: 'imageUrl', label: 'Image URL', type: 'text', required: true },
+      { name: 'altText', label: 'Alt Text', type: 'text' },
+      { name: 'caption', label: 'Caption', type: 'text' },
+      { name: 'active', label: 'Active', type: 'select', options: ['true', 'false'] },
     ],
   };
 
