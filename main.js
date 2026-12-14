@@ -563,6 +563,23 @@ function renderBook(book) {
   `;
 }
 
+async function initOurWorksPage() {
+  try {
+    const assets = await fetchCMS('site-assets');
+    if (!assets || !assets.length) return;
+    document.querySelectorAll('[data-asset-key]').forEach(img => {
+      const key = img.dataset.assetKey;
+      const asset = assets.find(a => a.key === key && a.active !== false);
+      if (asset && asset.imageUrl) {
+        img.src = asset.imageUrl;
+        if (asset.altText && !img.alt) img.alt = asset.altText;
+      }
+    });
+  } catch (e) {
+    // Silent fail — keep fallback images
+  }
+}
+
 function initDynamicContent() {
   const path = window.location.pathname;
   if ((path === '/' || path === '/index.html') && !document.querySelector('.commerce-home')) initIndexPage();
@@ -570,6 +587,7 @@ function initDynamicContent() {
   else if (path === '/real-estate.html') initRealEstatePage();
   else if (path === '/blog.html') initBlogPage();
   else if (path === '/books.html') initBooksPage();
+  else if (path === '/our-works.html') initOurWorksPage();
 }
 
 async function initIndexPage() {
