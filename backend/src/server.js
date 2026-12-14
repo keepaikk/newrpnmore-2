@@ -274,6 +274,7 @@ if (fs.existsSync(distPath)) {
     'contact',
     'books',
     'our-works',
+    'portfolio',
     'signup-ghana',
     'wealth-assets',
   ];

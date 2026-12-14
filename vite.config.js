@@ -38,6 +38,7 @@ export default defineConfig({
         contact: resolve(__dirname, 'contact.html'),
         books: resolve(__dirname, 'books.html'),
         'our-works': resolve(__dirname, 'our-works.html'),
+        portfolio: resolve(__dirname, 'portfolio.html'),
         'signup-ghana': resolve(__dirname, 'signup-ghana.html'),
       },
     },
