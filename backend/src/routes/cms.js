@@ -84,7 +84,7 @@ router.put('/blog-posts/:id', asyncHandler(debugAsync('PUT blog-posts', async (r
 router.delete('/blog-posts/:id', asyncHandler(debugAsync('DELETE blog-posts', async (req, res) => {
   await prisma.blogPost.delete({ where: { id: req.params.id } });
   res.json({ success: true });
-}))));
+})));
 
 // Car Listings
 router.get('/car-listings', asyncHandler(async (_req, res) => {
@@ -197,7 +197,7 @@ router.put('/hero-images/:id', asyncHandler(debugAsync('PUT hero-images', async 
 router.delete('/hero-images/:id', asyncHandler(debugAsync('DELETE hero-images', async (req, res) => {
   await prisma.heroImage.delete({ where: { id: req.params.id } });
   res.json({ success: true });
-}))));
+})));
 
 // Books
 router.get('/books', asyncHandler(async (_req, res) => {
@@ -224,6 +224,6 @@ router.put('/books/:id', asyncHandler(debugAsync('PUT books', async (req, res) =
 router.delete('/books/:id', asyncHandler(debugAsync('DELETE books', async (req, res) => {
   await prisma.book.delete({ where: { id: req.params.id } });
   res.json({ success: true });
-}))));
+})));
 
 export default router;
