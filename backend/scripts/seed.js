@@ -293,6 +293,52 @@ At RPNMore, we maintain transparency by offering documentable processes and live
     console.log('[Seed] All site assets already present, skipping.');
   }
 
+  /* ─── Portfolio Projects ─── */
+  const projectCount = await prisma.portfolioProject.count();
+  if (projectCount === 0) {
+    await prisma.portfolioProject.createMany({
+      data: [
+        {
+          title: 'Biskaken Auto',
+          description: 'A dedicated automotive sales and export platform. Clean vehicle listings, enquiry workflows and a professional brand presence for international car trading.',
+          imageUrl: '/luxury_car_export.webp',
+          tags: 'Website,Automotive,E-Commerce',
+          projectUrl: 'https://biskakenauto.rpnmore.com/',
+          status: 'live',
+          featured: true,
+          active: true,
+          sortOrder: 1,
+        },
+        {
+          title: 'Critical Eye Blog',
+          description: 'A modern content publishing platform with editorial workflows, SEO optimisation and a clean reading experience.',
+          imageUrl: '/hero_wealth_bridge.webp',
+          tags: 'Blog,CMS,Content',
+          projectUrl: 'https://criticaleyeblog.cloud/',
+          status: 'live',
+          featured: false,
+          active: true,
+          sortOrder: 2,
+        },
+        {
+          title: 'Orbit by Johnson Zoglo',
+          description: 'A professional personal brand and business presence site with modern design, clear service positioning and contact integration.',
+          imageUrl: '/luxury_real_estate.webp',
+          tags: 'Personal Brand,Business Site,Portfolio',
+          projectUrl: 'https://orbit.johnsonzoglo.com/',
+          status: 'live',
+          featured: false,
+          active: true,
+          sortOrder: 3,
+        },
+      ],
+      skipDuplicates: true,
+    });
+    console.log('[Seed] Portfolio projects seeded.');
+  } else {
+    console.log('[Seed] Portfolio projects already present, skipping.');
+  }
+
   console.log('[Seed] Done.');
 }
 

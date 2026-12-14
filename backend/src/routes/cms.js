@@ -48,6 +48,7 @@ const PROP_FIELDS = ['title','imageUrl','location','size','roi','price','status'
 const TEST_FIELDS = ['name','role','text','rating','featured','projectUrl'];
 const HERO_FIELDS = ['page','imageUrl','altText','active'];
 const BOOK_FIELDS = ['title','author','description','coverImageUrl','pdfUrl','gumroadUrl','publishedYear','category','price','featured'];
+const PORTFOLIO_FIELDS = ['title','description','imageUrl','tags','projectUrl','status','featured','active','sortOrder'];
 
 // Blog Posts
 function listBlogPosts({ includeAdminDrafts = false } = {}) {
@@ -252,6 +253,33 @@ router.put('/site-assets/:id', asyncHandler(debugAsync('PUT site-assets', async 
 
 router.delete('/site-assets/:id', asyncHandler(debugAsync('DELETE site-assets', async (req, res) => {
   await prisma.siteAsset.delete({ where: { id: req.params.id } });
+  res.json({ success: true });
+})));
+
+// Portfolio Projects
+router.get('/portfolio-projects', asyncHandler(async (_req, res) => {
+  const items = await prisma.portfolioProject.findMany({ orderBy: { sortOrder: 'asc', createdAt: 'desc' } });
+  res.json(items);
+}));
+
+router.get('/portfolio-projects/:id', asyncHandler(async (req, res) => {
+  const item = await prisma.portfolioProject.findUnique({ where: { id: req.params.id } });
+  if (!item) return res.status(404).json({ error: 'Not found' });
+  res.json(item);
+}));
+
+router.post('/portfolio-projects', asyncHandler(debugAsync('POST portfolio-projects', async (req, res) => {
+  const item = await prisma.portfolioProject.create({ data: sanitizePayload(req.body, PORTFOLIO_FIELDS) });
+  res.json(item);
+})));
+
+router.put('/portfolio-projects/:id', asyncHandler(debugAsync('PUT portfolio-projects', async (req, res) => {
+  const item = await prisma.portfolioProject.update({ where: { id: req.params.id }, data: sanitizePayload(req.body, PORTFOLIO_FIELDS) });
+  res.json(item);
+})));
+
+router.delete('/portfolio-projects/:id', asyncHandler(debugAsync('DELETE portfolio-projects', async (req, res) => {
+  await prisma.portfolioProject.delete({ where: { id: req.params.id } });
   res.json({ success: true });
 })));
 

@@ -29,7 +29,7 @@ let currentTab = 'leads';
 let editingId = null;
 let editingType = null;
 const PAGE_SIZE = 20;
-const pageState = { leads: 1, 'blog-posts': 1, 'car-listings': 1, 'property-listings': 1, testimonials: 1, 'hero-images': 1, books: 1, 'site-assets': 1 };
+const pageState = { leads: 1, 'blog-posts': 1, 'car-listings': 1, 'property-listings': 1, testimonials: 1, 'hero-images': 1, books: 1, 'site-assets': 1, 'portfolio-projects': 1 };
 
 // Tab switching
 function initTabs() {
@@ -113,6 +113,7 @@ async function loadTabData(tab) {
   if (tab === 'hero-images') return loadTable('hero-images', ['page', 'imageUrl', 'altText', 'active']);
   if (tab === 'books') return loadTable('books', ['title', 'author', 'category', 'publishedYear', 'featured']);
   if (tab === 'site-assets') return loadTable('site-assets', ['key', 'title', 'imageUrl', 'active']);
+  if (tab === 'portfolio-projects') return loadTable('portfolio-projects', ['title', 'status', 'featured', 'active']);
 }
 
 // Leads
@@ -319,6 +320,17 @@ function buildFormFields(type, id) {
       { name: 'altText', label: 'Alt Text', type: 'text' },
       { name: 'caption', label: 'Caption', type: 'text' },
       { name: 'active', label: 'Active', type: 'select', options: ['true', 'false'] },
+    ],
+    'portfolio-project': [
+      { name: 'title', label: 'Project Title', type: 'text', required: true },
+      { name: 'description', label: 'Description', type: 'textarea', required: true },
+      { name: 'imageUrl', label: 'Image URL', type: 'text', required: true },
+      { name: 'tags', label: 'Tags (comma-separated)', type: 'text' },
+      { name: 'projectUrl', label: 'Live Project URL', type: 'text' },
+      { name: 'status', label: 'Status', type: 'select', options: ['live', 'coming-soon', 'archived'] },
+      { name: 'featured', label: 'Featured', type: 'select', options: ['true', 'false'] },
+      { name: 'active', label: 'Active', type: 'select', options: ['true', 'false'] },
+      { name: 'sortOrder', label: 'Sort Order', type: 'text' },
     ],
   };
 

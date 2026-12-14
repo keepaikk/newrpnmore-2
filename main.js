@@ -564,19 +564,41 @@ function renderBook(book) {
 }
 
 async function initOurWorksPage() {
+  const grid = document.getElementById('portfolio-grid');
+  if (!grid) return;
+
   try {
-    const assets = await fetchCMS('site-assets');
-    if (!assets || !assets.length) return;
-    document.querySelectorAll('[data-asset-key]').forEach(img => {
-      const key = img.dataset.assetKey;
-      const asset = assets.find(a => a.key === key && a.active !== false);
-      if (asset && asset.imageUrl) {
-        img.src = asset.imageUrl;
-        if (asset.altText && !img.alt) img.alt = asset.altText;
-      }
-    });
+    const projects = await fetchCMS('portfolio-projects');
+    if (!projects || !projects.length) {
+      grid.innerHTML = '<p class="text-center" style="padding:3rem;color:var(--muted)">No projects yet.</p>';
+      return;
+    }
+
+    const active = projects.filter(p => p.active !== false).sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+    grid.innerHTML = active.map(p => {
+      const tags = (p.tags || '').split(',').filter(Boolean).map(t => `<span>${escapeHtml(t.trim())}</span>`).join('');
+      const featuredClass = p.featured ? ' featured' : '';
+      const liveLink = p.projectUrl
+        ? `<a href="${escapeHtml(p.projectUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Live Site ↗</a>`
+        : '';
+      const discussLink = `<a href="#" class="btn btn-secondary" onclick="triggerWhatsAppChat('Hello RPNMore, I saw the ${escapeHtml(p.title)} project in your portfolio and would like to discuss something similar.'); return false;">Discuss This Project</a>`;
+      return `
+        <div class="portfolio-card${featuredClass}">
+          <div class="portfolio-card-image">
+            <img src="${escapeHtml(p.imageUrl || '/hero_wealth_bridge.webp')}" alt="${escapeHtml(p.title)} preview">
+            <span class="portfolio-card-badge">${escapeHtml(p.status || 'Live')}</span>
+          </div>
+          <div class="portfolio-card-content">
+            <h3>${escapeHtml(p.title)}</h3>
+            <p>${escapeHtml(p.description)}</p>
+            <div class="portfolio-card-tags">${tags}</div>
+            <div class="portfolio-card-actions">${liveLink}${discussLink}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
   } catch (e) {
-    // Silent fail — keep fallback images
+    grid.innerHTML = '<p class="text-center" style="padding:3rem;color:var(--muted)">Unable to load projects. Please refresh.</p>';
   }
 }
 
