@@ -258,7 +258,7 @@ router.delete('/site-assets/:id', asyncHandler(debugAsync('DELETE site-assets', 
 
 // Portfolio Projects
 router.get('/portfolio-projects', asyncHandler(async (_req, res) => {
-  const items = await prisma.portfolioProject.findMany({ orderBy: { sortOrder: 'asc', createdAt: 'desc' } });
+  const items = await prisma.portfolioProject.findMany({ orderBy: [{ sortOrder: 'asc' }, { createdAt: 'desc' }] });
   res.json(items);
 }));
 
