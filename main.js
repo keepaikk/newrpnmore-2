@@ -574,16 +574,14 @@ async function initOurWorksPage() {
       return;
     }
 
-    const active = projects.filter(p => p.active !== false).sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
-    grid.innerHTML = active.map(p => {
+    grid.innerHTML = projects.map(p => {
       const tags = (p.tags || '').split(',').filter(Boolean).map(t => `<span>${escapeHtml(t.trim())}</span>`).join('');
-      const featuredClass = p.featured ? ' featured' : '';
       const liveLink = p.projectUrl
         ? `<a href="${escapeHtml(p.projectUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Live Site ↗</a>`
         : '';
       const discussLink = `<a href="#" class="btn btn-secondary" onclick="triggerWhatsAppChat('Hello RPNMore, I saw the ${escapeHtml(p.title)} project in your portfolio and would like to discuss something similar.'); return false;">Discuss This Project</a>`;
       return `
-        <div class="portfolio-card${featuredClass}">
+        <div class="portfolio-card">
           <div class="portfolio-card-image">
             <img src="${escapeHtml(p.imageUrl || '/hero_wealth_bridge.webp')}" alt="${escapeHtml(p.title)} preview">
             <span class="portfolio-card-badge">${escapeHtml(p.status || 'Live')}</span>
@@ -604,12 +602,13 @@ async function initOurWorksPage() {
 
 function initDynamicContent() {
   const path = window.location.pathname;
-  if ((path === '/' || path === '/index.html') && !document.querySelector('.commerce-home')) initIndexPage();
-  else if (path === '/cars.html') initCarsPage();
-  else if (path === '/real-estate.html') initRealEstatePage();
-  else if (path === '/blog.html') initBlogPage();
-  else if (path === '/books.html') initBooksPage();
-  else if (path === '/our-works.html') initOurWorksPage();
+  const page = path.replace(/\.html$/, '').replace(/^\//, '') || 'index';
+  if (page === 'index' && !document.querySelector('.commerce-home')) initIndexPage();
+  else if (page === 'cars') initCarsPage();
+  else if (page === 'real-estate') initRealEstatePage();
+  else if (page === 'blog') initBlogPage();
+  else if (page === 'books') initBooksPage();
+  else if (page === 'our-works') initOurWorksPage();
 }
 
 async function initIndexPage() {

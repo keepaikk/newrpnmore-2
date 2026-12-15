@@ -113,7 +113,7 @@ async function loadTabData(tab) {
   if (tab === 'hero-images') return loadTable('hero-images', ['page', 'imageUrl', 'altText', 'active']);
   if (tab === 'books') return loadTable('books', ['title', 'author', 'category', 'publishedYear', 'featured']);
   if (tab === 'site-assets') return loadTable('site-assets', ['key', 'title', 'imageUrl', 'active']);
-  if (tab === 'portfolio-projects') return loadTable('portfolio-projects', ['title', 'status', 'featured', 'active']);
+  if (tab === 'portfolio-projects') return loadTable('portfolio-projects', ['title', 'status', 'projectUrl']);
 }
 
 // Leads
@@ -328,9 +328,6 @@ function buildFormFields(type, id) {
       { name: 'tags', label: 'Tags (comma-separated)', type: 'text' },
       { name: 'projectUrl', label: 'Live Project URL', type: 'text' },
       { name: 'status', label: 'Status', type: 'select', options: ['live', 'coming-soon', 'archived'] },
-      { name: 'featured', label: 'Featured', type: 'select', options: ['true', 'false'] },
-      { name: 'active', label: 'Active', type: 'select', options: ['true', 'false'] },
-      { name: 'sortOrder', label: 'Sort Order', type: 'text' },
     ],
   };
 
