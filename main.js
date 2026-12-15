@@ -563,14 +563,51 @@ function renderBook(book) {
   `;
 }
 
+/* ─── Load site assets (eunice-photo, etc.) on any page ─── */
+async function loadSiteAssets() {
+  const images = document.querySelectorAll('img[data-asset-key]');
+  if (!images.length) return;
+  try {
+    const assets = await fetchCMS('site-assets');
+    if (!assets || !assets.length) return;
+    images.forEach(img => {
+      const key = img.dataset.assetKey;
+      const asset = assets.find(a => a.key === key && a.active !== false);
+      if (asset && asset.imageUrl) {
+        img.src = asset.imageUrl;
+        if (asset.altText) img.alt = asset.altText;
+      }
+    });
+  } catch (e) {
+    console.error('[SiteAssets] Failed to load:', e);
+  }
+}
+
 async function initOurWorksPage() {
   const grid = document.getElementById('portfolio-grid');
   if (!grid) return;
 
+  // Show loading state
+  grid.innerHTML = `
+    <div class="portfolio-loading" style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--muted)">
+      <p>Loading projects…</p>
+      <p style="font-size:0.85rem;margin-top:0.5rem">If this persists, check that /api/cms/portfolio-projects is reachable.</p>
+    </div>
+  `;
+
   try {
     const projects = await fetchCMS('portfolio-projects');
-    if (!projects || !projects.length) {
-      grid.innerHTML = '<p class="text-center" style="padding:3rem;color:var(--muted)">No projects yet.</p>';
+    if (!projects) {
+      grid.innerHTML = `
+        <div class="portfolio-error" style="grid-column:1/-1;text-align:center;padding:3rem;color:#ef4444;">
+          <p><strong>API Error:</strong> Could not connect to /api/cms/portfolio-projects</p>
+          <p style="font-size:0.85rem;margin-top:0.5rem">The backend may be restarting or the endpoint is down.</p>
+        </div>
+      `;
+      return;
+    }
+    if (!projects.length) {
+      grid.innerHTML = '<p class="text-center" style="grid-column:1/-1;padding:3rem;color:var(--muted)">No projects yet. Add one in the admin dashboard.</p>';
       return;
     }
 
@@ -596,7 +633,12 @@ async function initOurWorksPage() {
       `;
     }).join('');
   } catch (e) {
-    grid.innerHTML = '<p class="text-center" style="padding:3rem;color:var(--muted)">Unable to load projects. Please refresh.</p>';
+    grid.innerHTML = `
+      <div class="portfolio-error" style="grid-column:1/-1;text-align:center;padding:3rem;color:#ef4444;">
+        <p><strong>Error:</strong> ${escapeHtml(e.message || 'Unknown error')}</p>
+        <p style="font-size:0.85rem;margin-top:0.5rem">Check browser console for details.</p>
+      </div>
+    `;
   }
 }
 
@@ -609,6 +651,8 @@ function initDynamicContent() {
   else if (page === 'blog') initBlogPage();
   else if (page === 'books') initBooksPage();
   else if (page === 'our-works') initOurWorksPage();
+  // Load site assets on every page (eunice photo, etc.)
+  loadSiteAssets();
 }
 
 async function initIndexPage() {
