@@ -241,6 +241,9 @@ function openModal(type, id = null) {
   title.textContent = id ? 'Edit' : 'Create';
   form.innerHTML = buildFormFields(type, id);
   form.onsubmit = handleFormSubmit;
+  if (type === 'portfolio-project') {
+    renderAssetPicker();
+  }
 }
 
 function closeModal() {
@@ -324,7 +327,7 @@ function buildFormFields(type, id) {
     'portfolio-project': [
       { name: 'title', label: 'Project Title', type: 'text', required: true },
       { name: 'description', label: 'Description', type: 'textarea', required: true },
-      { name: 'imageUrl', label: 'Image URL', type: 'text', required: true },
+      { name: 'imageUrl', label: 'Project Image', type: 'asset-picker', required: true },
       { name: 'tags', label: 'Tags (comma-separated)', type: 'text' },
       { name: 'projectUrl', label: 'Live Project URL', type: 'text' },
       { name: 'status', label: 'Status', type: 'select', options: ['live', 'coming-soon', 'archived'] },
@@ -335,6 +338,22 @@ function buildFormFields(type, id) {
   return fields.map(f => {
     const safeLabel = escapeHtml(f.label);
     const safeName = escapeHtml(f.name);
+    if (f.type === 'asset-picker') {
+      return `<div class="form-group" data-asset-picker>
+        <label>${safeLabel}</label>
+        <input type="text" name="${safeName}" ${f.required ? 'required' : ''} readonly style="background:#f9f9f9">
+        <div class="asset-picker">
+          <span class="asset-picker-label">Select an existing image or upload new:</span>
+          <div class="asset-grid" id="asset-grid">Loading assets…</div>
+          <label class="asset-upload-btn">
+            <span style="cursor:pointer;">+ Upload New Image</span>
+            <input type="file" accept="image/*" data-upload="image" data-create-asset="true" style="display:none">
+          </label>
+          <p class="asset-picker-info">Uploaded images automatically appear in Site Assets too.</p>
+        </div>
+        <img class="image-preview" style="display:none;margin-top:8px;max-width:200px;max-height:120px;border-radius:4px">
+      </div>`;
+    }
     if (f.name === 'imageUrl' || f.name === 'coverImageUrl') {
       return `<div class="form-group">
         <label>${safeLabel}</label>
@@ -357,12 +376,46 @@ function buildFormFields(type, id) {
   }).join('') + '<div class="modal-actions"><button type="button" class="btn btn-secondary modal-cancel">Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>';
 }
 
+/* ─── Render asset picker thumbnails inside modal ─── */
+async function renderAssetPicker() {
+  const grid = document.getElementById('asset-grid');
+  if (!grid) return;
+  try {
+    const res = await fetch('/api/cms/site-assets', { credentials: 'include' });
+    if (!res.ok) { grid.innerHTML = '<p style="color:var(--muted);font-size:0.8rem">Could not load assets.</p>'; return; }
+    const assets = await res.json();
+    if (!assets.length) {
+      grid.innerHTML = '<p style="color:var(--muted);font-size:0.8rem">No assets yet. Upload one below.</p>';
+      return;
+    }
+    grid.innerHTML = assets.filter(a => a.active !== false && a.imageUrl).map(a => `
+      <img src="${escapeHtml(a.imageUrl)}" alt="${escapeHtml(a.title || a.key)}" class="asset-thumb" data-asset-url="${escapeHtml(a.imageUrl)}" title="${escapeHtml(a.title || a.key)}">
+    `).join('');
+
+    // Attach click handler via delegation on the grid
+    grid.querySelectorAll('.asset-thumb').forEach(img => {
+      img.addEventListener('click', () => {
+        grid.querySelectorAll('.asset-thumb').forEach(i => i.classList.remove('selected'));
+        img.classList.add('selected');
+        const url = img.dataset.assetUrl;
+        const input = document.querySelector('#modal-form [name="imageUrl"]');
+        const preview = document.querySelector('#modal-form .image-preview');
+        if (input) input.value = url;
+        if (preview) { preview.src = url; preview.style.display = 'block'; }
+      });
+    });
+  } catch (e) {
+    grid.innerHTML = '<p style="color:var(--muted);font-size:0.8rem">Error loading assets.</p>';
+  }
+}
+
 async function handleImageUpload(input) {
   const file = input.files[0];
   if (!file) return;
   const formGroup = input.closest('.form-group');
   const urlInput = formGroup.querySelector('input[type="text"]');
   const preview = formGroup.querySelector('.image-preview');
+  const createAsset = input.dataset.createAsset === 'true';
 
   // Show local preview immediately
   preview.src = URL.createObjectURL(file);
@@ -377,6 +430,27 @@ async function handleImageUpload(input) {
     const data = await res.json();
     urlInput.value = data.url;
     preview.src = data.url; // switch to server URL
+
+    // If this upload is from Our Works, also create a Site Asset entry
+    if (createAsset) {
+      const assetKey = 'upload-' + Date.now();
+      const assetRes = await fetch('/api/cms/site-assets', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          key: assetKey,
+          title: file.name,
+          imageUrl: data.url,
+          altText: file.name,
+          active: true,
+        }),
+      });
+      if (assetRes.ok) {
+        // Refresh asset picker so the new image appears
+        renderAssetPicker();
+      }
+    }
   } catch (err) {
     showError('Image upload failed: ' + err.message);
     preview.style.display = 'none';
@@ -472,7 +546,18 @@ async function editItem(type, id) {
           }
         }
       });
-    }, 50);
+      // If editing a portfolio project, highlight the selected asset in the picker
+      if (type === 'portfolio-projects' && item.imageUrl) {
+        const grid = document.getElementById('asset-grid');
+        if (grid) {
+          grid.querySelectorAll('.asset-thumb').forEach(img => {
+            if (img.dataset.assetUrl === item.imageUrl) {
+              img.classList.add('selected');
+            }
+          });
+        }
+      }
+    }, 100);
   } catch (err) {
     showError(err.message);
   }
